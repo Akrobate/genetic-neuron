@@ -2,7 +2,22 @@
 
 Experimental project of implementation of genetic learning algorithm.
 
-Implemented in C++
+Implemented in C++.
+
+Creatures learn to eat by evolving a small neural network.
+
+Each creature has a perceptron with no hidden layer: 6 inputs, 6 outputs, integer weights from -128 to 127. A frontal sensor looks at the nearest food in the half-circle ahead and turns on one of the 6 bits, according to the angle. If nothing is visible, all 6 bits stay 0. The network sums the weights of the active inputs; an output is 1 when the sum is positive. Those 6 bits are two 3-bit motors (0 to 7). The faster motor turns, the slower one moves forward. If both are 0, the creature moves at random.
+
+The world is 1000×1000. On startup, if no `data/test2-<n>.txt` file exists, the program creates 20 creatures with random weights and 100 food items. Touching an item removes it and increments `eaten`. Items reappear to keep the count.
+
+Every minute the generation is saved to `data/test-<n>.txt`, then replaced:
+
+- the hungriest half is kept as-is;
+- the other half are children: parents are picked by roulette (`eaten + 1`), their brains (bit strings, 8 bits per weight) are crossed at 2 or 3 points, and one bit is flipped with a 1 in 10 chance.
+
+The OpenGL window only displays this. Up arrow changes the camera, down arrow pauses. A handwritten controller (`logicalBrainMoove`) is still in the code, but `moove()` calls only the network.
+
+The sensor is updated after the move, so the network reacts to the previous frame.
 
 ## Build on Linux
 
