@@ -51,7 +51,7 @@ int main(int argc, char *argv[]) {
     generationDuration *= 60; // Une minute
     //generationDuration *= 5; // 5 minutes
 
-    if (!myMonde.loadLastGeneration("test")) {
+    if (!myMonde.loadLastGeneration("test2")) {
         myMonde.createIndividus(100);
         myMonde.createItems(20);
     }

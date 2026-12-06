@@ -1,4 +1,5 @@
 #include "../include/Evolution.h"
+#include <cassert>
 
 Evolution::Evolution(){
     //ctor
@@ -86,6 +87,16 @@ vector<int> Evolution::select2Individus() {
 }
 
 
+static void checkPoidsIntacts(Individus& a, Individus& b, Individus& c1, Individus& c2) {
+    vector<int> pa = a.brain.exportVectorPoids();
+    vector<int> pb = b.brain.exportVectorPoids();
+    vector<int> ca = c1.brain.exportVectorPoids();
+    vector<int> cb = c2.brain.exportVectorPoids();
+    for (int i = 0; i < (int)pa.size(); i++) {
+        assert((ca[i] == pa[i] && cb[i] == pb[i]) || (ca[i] == pb[i] && cb[i] == pa[i]));
+    }
+}
+
 vector<Individus> Evolution::croisement2Individus(vector<Individus> parents) {
     // croisement est une alternance entre croisement 2 et 3 points
     if ((rand()%2) == 1) {
@@ -110,13 +121,15 @@ vector<Individus> Evolution::croisement2points(vector<Individus> parents) {
     vector<Individus> result;
 
     int brainSize = brain1.size();
+    int nPoids = brainSize / 8;
 
     int point1 = 0;
     int point2 = 0;
 
-    while ((point1 > point2 ) || (point1 == point2) || (point1 == 0)) {
-        point1 = rand()%brainSize;
-        point2 = rand()%brainSize;
+    // 8 bits = un poids : la coupe tombe entre deux poids
+    while ((point1 >= point2) || (point1 == 0)) {
+        point1 = (rand() % nPoids) * 8;
+        point2 = (rand() % nPoids) * 8;
     }
 
     for (int i = 0; i < brainSize; i++) {
@@ -133,6 +146,7 @@ vector<Individus> Evolution::croisement2points(vector<Individus> parents) {
 
     child1.brain.importStringBrain(childbrain1, 8);
     child2.brain.importStringBrain(childbrain2, 8);
+    checkPoidsIntacts(parents[0], parents[1], child1, child2);
 
     result.push_back(child1);
     result.push_back(child2);
@@ -155,15 +169,17 @@ vector<Individus> Evolution::croisement3points(vector<Individus> parents) {
     vector<Individus> result;
 
     int brainSize = brain1.size();
+    int nPoids = brainSize / 8;
 
     int point1=0;
     int point2=0;
     int point3=0;
 
-    while ((point1 > point2 ) || (point2 > point3) || (point1 == point2) || (point1 == 0) || (point3 == point2) ) {
-        point1 = rand()%brainSize;
-        point2 = rand()%brainSize;
-        point3 = rand()%brainSize;
+    // 8 bits = un poids : la coupe tombe entre deux poids
+    while ((point1 >= point2) || (point2 >= point3) || (point1 == 0)) {
+        point1 = (rand() % nPoids) * 8;
+        point2 = (rand() % nPoids) * 8;
+        point3 = (rand() % nPoids) * 8;
     }
 
     for (int i = 0; i < brainSize; i++) {
@@ -180,6 +196,7 @@ vector<Individus> Evolution::croisement3points(vector<Individus> parents) {
 
     child1.brain.importStringBrain(childbrain1, 8);
     child2.brain.importStringBrain(childbrain2, 8);
+    checkPoidsIntacts(parents[0], parents[1], child1, child2);
 
     result.push_back(child1);
     result.push_back(child2);
