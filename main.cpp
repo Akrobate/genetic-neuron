@@ -15,6 +15,7 @@
 #include "include/Item.h"
 
 #include "include/BinaryConverter.h"
+#include "include/Hud.h"
 
 #define M_PI  3.14159265358979323846
 
@@ -37,6 +38,8 @@ Evolution myEvolution;
 
 bool play = true;
 int camMode = 0;
+int execSpeed = 1;
+string generationName = "test2";
 
 int main(int argc, char *argv[]) {
 
@@ -51,7 +54,7 @@ int main(int argc, char *argv[]) {
     generationDuration *= 60; // Une minute
     //generationDuration *= 5; // 5 minutes
 
-    if (!myMonde.loadLastGeneration("test2")) {
+    if (!myMonde.loadLastGeneration(generationName)) {
         myMonde.createIndividus(100);
         myMonde.createItems(20);
     }
@@ -82,7 +85,7 @@ int main(int argc, char *argv[]) {
             myEvolution.createNewGeneration();
             myMonde.individus.clear();
 
-            printf("%d Taille de nouveau generation individus\n" , myEvolution.newGenerationIndividus.size());
+            printf("%zu Taille de nouveau generation individus\n" , myEvolution.newGenerationIndividus.size());
             myMonde.individus = myEvolution.newGenerationIndividus;
 
             // individus clear scores
@@ -190,6 +193,7 @@ void Dessiner() {
     myMonde.draw();
     myMonde.checkEat();
     myMonde.respawnItems();
+    drawHud(myMonde.generation, generationName, execSpeed);
 
     glFlush();
     SDL_GL_SwapBuffers();
@@ -212,7 +216,7 @@ void initGL() {
 	glHint(GL_PERSPECTIVE_CORRECTION_HINT,GL_NICEST);
 	glFrontFace(GL_CW);
 	glShadeModel(GL_SMOOTH);
-
+    initHud();
 }
 
 
@@ -243,7 +247,7 @@ void testsUnit() {
     string strPoids="";
 
     strPoids = myMonde.individus[0].brain.exportStringVector(poids, 8); // exmport de la chaine
-    printf("La chaine de carractere fait: %d\n\n", strPoids.size());
+    printf("La chaine de carractere fait: %zu\n\n", strPoids.size());
 
 
     myMonde.individus[0].brain.initRandomPoids(); // random poids

@@ -1,0 +1,106 @@
+#include "../include/Hud.h"
+
+#include <SDL/SDL.h>
+#include <SDL/SDL_ttf.h>
+#include <GL/gl.h>
+#include <GL/glu.h>
+#include <stdio.h>
+#include <vector>
+
+using namespace std;
+
+static TTF_Font* hudFont = NULL;
+
+static int drawHudLine(const char* text, int x, int y) {
+    SDL_Color white = {255, 255, 255, 0};
+    SDL_Surface* src = TTF_RenderUTF8_Blended(hudFont, text, white);
+    if (!src) return 0;
+
+    vector<unsigned char> rgba(src->w * src->h * 4);
+    SDL_LockSurface(src);
+    for (int row = 0; row < src->h; row++) {
+        Uint32* pixels = (Uint32*)((Uint8*)src->pixels + row * src->pitch);
+        for (int col = 0; col < src->w; col++) {
+            Uint8 r, g, b, a;
+            SDL_GetRGBA(pixels[col], src->format, &r, &g, &b, &a);
+            int i = (row * src->w + col) * 4;
+            rgba[i] = r;
+            rgba[i + 1] = g;
+            rgba[i + 2] = b;
+            rgba[i + 3] = a;
+        }
+    }
+    SDL_UnlockSurface(src);
+
+    GLuint tex;
+    glGenTextures(1, &tex);
+    glBindTexture(GL_TEXTURE_2D, tex);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+    glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
+    // shortcut: NPOT texture, pad to a power of two if the HUD is blank on an old GPU
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, src->w, src->h, 0, GL_RGBA, GL_UNSIGNED_BYTE, &rgba[0]);
+
+    int w = src->w;
+    int h = src->h;
+    SDL_FreeSurface(src);
+
+    glBegin(GL_QUADS);
+    glTexCoord2f(0, 0); glVertex2i(x, y);
+    glTexCoord2f(1, 0); glVertex2i(x + w, y);
+    glTexCoord2f(1, 1); glVertex2i(x + w, y + h);
+    glTexCoord2f(0, 1); glVertex2i(x, y + h);
+    glEnd();
+    glDeleteTextures(1, &tex);
+    return h;
+}
+
+void initHud() {
+    if (TTF_Init() < 0) {
+        printf("TTF_Init: %s\n", TTF_GetError());
+        return;
+    }
+    hudFont = TTF_OpenFont("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 18);
+    if (!hudFont)
+        printf("TTF_OpenFont: %s\n", TTF_GetError());
+}
+
+void drawHud(int generation, const string& name, int speed) {
+    if (!hudFont) return;
+
+    char generationLine[64];
+    char nameLine[128];
+    char speedLine[32];
+    snprintf(generationLine, sizeof generationLine, "Generation: %d", generation);
+    snprintf(nameLine, sizeof nameLine, "Nom: %s", name.c_str());
+    snprintf(speedLine, sizeof speedLine, "Vitesse: x%d", speed);
+
+    glMatrixMode(GL_PROJECTION);
+    glPushMatrix();
+    glLoadIdentity();
+    glOrtho(0, 800, 600, 0, -1, 1);
+    glMatrixMode(GL_MODELVIEW);
+    glPushMatrix();
+    glLoadIdentity();
+
+    glDisable(GL_DEPTH_TEST);
+    glEnable(GL_BLEND);
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+    glEnable(GL_TEXTURE_2D);
+    glColor3f(1, 1, 1);
+
+    int y = 8;
+    const char* lines[3] = {generationLine, nameLine, speedLine};
+    for (int i = 0; i < 3; i++) {
+        int h = drawHudLine(lines[i], 8, y);
+        y += (h ? h : 18) + 4;
+    }
+
+    glDisable(GL_TEXTURE_2D);
+    glDisable(GL_BLEND);
+    glEnable(GL_DEPTH_TEST);
+    glPopMatrix();
+    glMatrixMode(GL_PROJECTION);
+    glPopMatrix();
+    glMatrixMode(GL_MODELVIEW);
+}

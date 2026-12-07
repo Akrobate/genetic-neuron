@@ -24,14 +24,14 @@ The sensor is updated after the move, so the network reacts to the previous fram
 Dependencies (Ubuntu / Debian):
 
 ```bash
-sudo apt install g++ libsdl1.2-dev libglu1-mesa-dev
+sudo apt install g++ libsdl1.2-dev libglu1-mesa-dev libsdl-ttf2.0-dev
 ```
 
 From the project root:
 
 ```bash
 mkdir -p bin
-g++ -o bin/genetic-neuron main.cpp src/*.cpp $(sdl-config --cflags --libs) -lGL -lGLU
+g++ -o bin/genetic-neuron main.cpp src/*.cpp $(sdl-config --cflags --libs) -lSDL_ttf -lGL -lGLU
 ```
 
 Run (a graphical session is required; SDL opens a window):
