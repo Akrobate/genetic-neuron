@@ -38,8 +38,17 @@ Evolution myEvolution;
 
 bool play = true;
 int camMode = 0;
-int execSpeed = 1;
+const int execSpeeds[] = {1, 2, 5, 10, 100};
+const int execSpeedCount = 5;
+int speedIndex = 0;
+int execSpeed = execSpeeds[0];
 string generationName = "test2";
+
+static void setExecSpeed(int next) {
+    if (next < 0 || next >= execSpeedCount) return;
+    speedIndex = next;
+    execSpeed = execSpeeds[speedIndex];
+}
 
 int main(int argc, char *argv[]) {
 
@@ -47,12 +56,13 @@ int main(int argc, char *argv[]) {
     initGL();
     Uint32 last_time = SDL_GetTicks();
     Uint32 current_time,ellapsed_time;
-    Uint32 start_time, generationTimeStart, generationTime, generationDuration;
+    Uint32 start_time, generationDuration;
 
-    generationTimeStart = 0;
     generationDuration = 1000; // Une seconde
     generationDuration *= 60; // Une minute
     //generationDuration *= 5; // 5 minutes
+    int stepsPerGeneration = generationDuration / 10; // 10 ms par frame a x1
+    int generationSteps = 0;
 
     if (!myMonde.loadLastGeneration(generationName)) {
         myMonde.createIndividus(100);
@@ -63,46 +73,16 @@ int main(int argc, char *argv[]) {
 
     while(1) {
 
-        // ***** PARTIE QUI SE DECLANCHE TOUTES LES N MINUTES *******
-        if((SDL_GetTicks() > (generationTimeStart + generationDuration)) ) {
-            generationTimeStart = SDL_GetTicks();
-            myMonde.generation++;
-            // affichage du score total de la generation
-            int scoreTotal = 0;
-            for (int i = 0; i < myMonde.individus.size(); i++) {
-                scoreTotal += myMonde.individus[i].eaten;
-            }
-            cout << "SCORETOTAL: " << scoreTotal << endl;
-            ostringstream oss;
-            oss << myMonde.generation;
-            string osstm = oss.str();
-
-            myMonde.saveIndividus("test-" + osstm + ".txt");
-
-            // Process d'evolution;
-            Evolution myEvolution;
-            myEvolution.setIndividus(myMonde.individus);
-            myEvolution.createNewGeneration();
-            myMonde.individus.clear();
-
-            printf("%zu Taille de nouveau generation individus\n" , myEvolution.newGenerationIndividus.size());
-            myMonde.individus = myEvolution.newGenerationIndividus;
-
-            // individus clear scores
-            myMonde.clearEat();
-            printf("------\n");
-        }
-
         start_time = SDL_GetTicks();
         while (SDL_PollEvent(&event)) {
             switch(event.type) {
                 case SDL_KEYDOWN:
                    switch(event.key.keysym.sym){
                         case SDLK_LEFT:
-                            myMonde.individus[0].angle +=10;
+                            setExecSpeed(speedIndex - 1);
                         break;
                         case SDLK_RIGHT:
-                            myMonde.individus[0].angle -=10;
+                            setExecSpeed(speedIndex + 1);
                         break;
                         case SDLK_UP:
                             if (camMode < 4) {
@@ -138,6 +118,33 @@ int main(int argc, char *argv[]) {
 
 
         if (play) {
+            for (int s = 0; s < execSpeed; s++) {
+                myMonde.step();
+                generationSteps++;
+                if (generationSteps < stepsPerGeneration)
+                    continue;
+
+                generationSteps = 0;
+                myMonde.generation++;
+                int scoreTotal = 0;
+                for (int i = 0; i < myMonde.individus.size(); i++) {
+                    scoreTotal += myMonde.individus[i].eaten;
+                }
+                cout << "SCORETOTAL: " << scoreTotal << endl;
+                ostringstream oss;
+                oss << myMonde.generation;
+                myMonde.saveIndividus("test-" + oss.str() + ".txt");
+
+                Evolution myEvolution;
+                myEvolution.setIndividus(myMonde.individus);
+                myEvolution.createNewGeneration();
+                myMonde.individus.clear();
+
+                printf("%zu Taille de nouveau generation individus\n" , myEvolution.newGenerationIndividus.size());
+                myMonde.individus = myEvolution.newGenerationIndividus;
+                myMonde.clearEat();
+                printf("------\n");
+            }
             Dessiner();
         }
         ellapsed_time = SDL_GetTicks() - start_time;
@@ -191,8 +198,6 @@ void Dessiner() {
     }
 
     myMonde.draw();
-    myMonde.checkEat();
-    myMonde.respawnItems();
     drawHud(myMonde.generation, generationName, execSpeed);
 
     glFlush();

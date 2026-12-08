@@ -10,12 +10,12 @@ Each creature has a perceptron with no hidden layer: 6 inputs, 6 outputs, intege
 
 The world is 1000×1000. On startup, if no `data/test2-<n>.txt` file exists, the program creates 20 creatures with random weights and 100 food items. Touching an item removes it and increments `eaten`. Items reappear to keep the count.
 
-Every minute the generation is saved to `data/test-<n>.txt`, then replaced:
+Every simulated minute (6000 steps, one real minute at x1) the generation is saved to `data/test-<n>.txt`, then replaced:
 
 - the hungriest half is kept as-is;
 - the other half are children: parents are picked by roulette (`eaten + 1`), their brains (bit strings, 8 bits per weight) are crossed at 2 or 3 points, and one bit is flipped with a 1 in 10 chance.
 
-The OpenGL window only displays this. Up arrow changes the camera, down arrow pauses. A handwritten controller (`logicalBrainMoove`) is still in the code, but `moove()` calls only the network.
+The OpenGL window only displays this. Right arrow speeds the simulation up (x1, x2, x5, x10, x100), left arrow slows it down. Up arrow changes the camera, down arrow pauses. A handwritten controller (`logicalBrainMoove`) is still in the code, but `moove()` calls only the network.
 
 The sensor is updated after the move, so the network reacts to the previous frame.
 

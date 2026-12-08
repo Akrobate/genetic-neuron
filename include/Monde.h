@@ -25,6 +25,7 @@ class Monde
 
         virtual ~Monde();
         void draw();
+        void step();
         void drawTerrain();
         void checkEat();
         void clearEat();

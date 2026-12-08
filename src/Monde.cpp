@@ -223,13 +223,20 @@ void Monde::loadIndividus(string filename) {
 
 
 
+void Monde::step() {
+    for(int i=0; i < this->individus.size(); i++) {
+        this->individus[i].moove();
+        this->individus[i].updateFrontalSensor(this->items);
+    }
+    this->checkEat();
+    this->respawnItems();
+}
+
 void Monde::draw() {
     this->drawTerrain();
 
     for(int i=0; i < this->individus.size(); i++) {
         this->individus[i].draw();
-        this->individus[i].moove();
-        this->individus[i].updateFrontalSensor(this->items);
     }
 
     for(int i=0; i < this->items.size(); i++) {
