@@ -15,7 +15,7 @@ Every simulated minute (6000 steps, one real minute at x1) the generation is sav
 - the hungriest half is kept as-is;
 - the other half are children: parents are picked by roulette (`eaten + 1`), their brains (bit strings, 8 bits per weight) are crossed at 2 or 3 points, and one bit is flipped with a 1 in 10 chance.
 
-The OpenGL window only displays this. Right arrow speeds the simulation up (x1, x2, x5, x10, x100), left arrow slows it down. Up arrow changes the camera, down arrow pauses. A handwritten controller (`logicalBrainMoove`) is still in the code, but `moove()` calls only the network.
+The OpenGL window only displays this. Right arrow speeds the simulation up (x1, x2, x5, x10, x100), left arrow slows it down. Up arrow changes the camera, down arrow pauses. G toggles a graph of each generation's total score over the simulation. A handwritten controller (`logicalBrainMoove`) is still in the code, but `moove()` calls only the network.
 
 The sensor is updated after the move, so the network reacts to the previous frame.
 

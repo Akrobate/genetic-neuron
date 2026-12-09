@@ -8,6 +8,7 @@
 #include <iostream>
 #include <string>
 #include <sstream>
+#include <fstream>
 
 #include "include/Monde.h"
 #include "include/Evolution.h"
@@ -43,6 +44,27 @@ const int execSpeedCount = 5;
 int speedIndex = 0;
 int execSpeed = execSpeeds[0];
 string generationName = "test2";
+bool showScores = false;
+vector<int> generationScores;
+
+static void loadScores(vector<int>& scores) {
+    for (int n = 1; ; n++) {
+        ostringstream path;
+        path << "data/test-" << n << ".txt";
+        ifstream in(path.str().c_str());
+        if (!in)
+            break;
+        string key;
+        while (in >> key) {
+            if (key == "SCORETOTAL:") {
+                int value = 0;
+                in >> value;
+                scores.push_back(value);
+                break;
+            }
+        }
+    }
+}
 
 static void setExecSpeed(int next) {
     if (next < 0 || next >= execSpeedCount) return;
@@ -70,6 +92,7 @@ int main(int argc, char *argv[]) {
     }
 
     printf("GENERATion:%d", myMonde.generation);
+    loadScores(generationScores);
 
     while(1) {
 
@@ -97,6 +120,9 @@ int main(int argc, char *argv[]) {
                             } else {
                                 play = true;
                             }
+                        break;
+                        case SDLK_g:
+                            showScores = !showScores;
                         break;
                     }
 
@@ -131,6 +157,7 @@ int main(int argc, char *argv[]) {
                     scoreTotal += myMonde.individus[i].eaten;
                 }
                 cout << "SCORETOTAL: " << scoreTotal << endl;
+                generationScores.push_back(scoreTotal);
                 ostringstream oss;
                 oss << myMonde.generation;
                 myMonde.saveIndividus("test-" + oss.str() + ".txt");
@@ -145,8 +172,8 @@ int main(int argc, char *argv[]) {
                 myMonde.clearEat();
                 printf("------\n");
             }
-            Dessiner();
         }
+        Dessiner();
         ellapsed_time = SDL_GetTicks() - start_time;
         if (ellapsed_time < 10)
         {
@@ -199,6 +226,8 @@ void Dessiner() {
 
     myMonde.draw();
     drawHud(myMonde.generation, generationName, execSpeed);
+    if (showScores)
+        drawScoreGraph(generationScores);
 
     glFlush();
     SDL_GL_SwapBuffers();

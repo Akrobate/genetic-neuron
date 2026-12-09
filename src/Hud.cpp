@@ -104,3 +104,74 @@ void drawHud(int generation, const string& name, int speed) {
     glPopMatrix();
     glMatrixMode(GL_MODELVIEW);
 }
+
+void drawScoreGraph(const vector<int>& scores) {
+    glMatrixMode(GL_PROJECTION);
+    glPushMatrix();
+    glLoadIdentity();
+    glOrtho(0, 800, 600, 0, -1, 1);
+    glMatrixMode(GL_MODELVIEW);
+    glPushMatrix();
+    glLoadIdentity();
+
+    glDisable(GL_DEPTH_TEST);
+    glDisable(GL_TEXTURE_2D);
+    glEnable(GL_BLEND);
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+
+    glColor4f(0.05f, 0.05f, 0.08f, 0.92f);
+    glBegin(GL_QUADS);
+    glVertex2i(24, 24);
+    glVertex2i(776, 24);
+    glVertex2i(776, 576);
+    glVertex2i(24, 576);
+    glEnd();
+
+    int left = 64, right = 752, top = 64, bottom = 500;
+    glColor3f(0.45f, 0.45f, 0.5f);
+    glBegin(GL_LINE_LOOP);
+    glVertex2i(left, top);
+    glVertex2i(right, top);
+    glVertex2i(right, bottom);
+    glVertex2i(left, bottom);
+    glEnd();
+
+    int maxScore = 1;
+    for (size_t i = 0; i < scores.size(); i++) {
+        if (scores[i] > maxScore)
+            maxScore = scores[i];
+    }
+
+    if (!scores.empty()) {
+        glColor3f(0.35f, 0.9f, 0.45f);
+        glBegin(GL_LINE_STRIP);
+        for (size_t i = 0; i < scores.size(); i++) {
+            float x = left;
+            if (scores.size() > 1)
+                x = left + (right - left) * (float)i / (float)(scores.size() - 1);
+            float y = bottom - (bottom - top) * (float)scores[i] / (float)maxScore;
+            glVertex2f(x, y);
+        }
+        glEnd();
+    }
+
+    if (hudFont) {
+        glEnable(GL_TEXTURE_2D);
+        glColor3f(1, 1, 1);
+        drawHudLine("Scores des generations", 32, 28);
+        char info[96];
+        if (scores.empty())
+            snprintf(info, sizeof info, "Aucun score");
+        else
+            snprintf(info, sizeof info, "Dernier: %d   Max: %d   n=%zu", scores.back(), maxScore, scores.size());
+        drawHudLine(info, 32, 516);
+        glDisable(GL_TEXTURE_2D);
+    }
+
+    glDisable(GL_BLEND);
+    glEnable(GL_DEPTH_TEST);
+    glPopMatrix();
+    glMatrixMode(GL_PROJECTION);
+    glPopMatrix();
+    glMatrixMode(GL_MODELVIEW);
+}
