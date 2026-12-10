@@ -279,7 +279,6 @@ void Individus::updateFrontalSensor(vector<Item> items) {
         double x;
         double y;
         double dist;
-        int firstParcours = true;
         double minDist = 0;
         int keyLePlusProche = 0;
         bool visible = false;
@@ -288,14 +287,9 @@ void Individus::updateFrontalSensor(vector<Item> items) {
         for (int i=0; i < items.size(); i++) {
             x = this->x - items[i].x;
             y = this->y - items[i].y;
-            dist = sqrt((x*x) + (y*y)); // 1. Calcul toutes les distances
-            if (firstParcours) {
-                minDist = dist;
-                firstParcours = false;
-            }
+            dist = sqrt((x*x) + (y*y));
 
-            // 2. Trouve le plus proche
-            // 2.1 Determine si visible
+            // 2. Trouve le plus proche parmi les items devant
             double _angle = (atan2(this->x - items[i].x , this->y - items[i].y) / M_PI *180) + 180;
             double _angleR = (_angle + this->angle) ;
 
@@ -306,7 +300,7 @@ void Individus::updateFrontalSensor(vector<Item> items) {
 
             // Visibilité entre -90 et 90
             if ((_angleR < 90) && (_angleR > -90)) {
-              if (dist <= minDist) {
+              if (!visible || dist <= minDist) {
                   minDist = dist;
                   keyLePlusProche = i;
                   visible = true;
