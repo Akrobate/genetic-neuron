@@ -15,7 +15,6 @@
 #include "include/Individus.h"
 #include "include/Item.h"
 
-#include "include/BinaryConverter.h"
 #include "include/Hud.h"
 
 #define M_PI  3.14159265358979323846
@@ -25,7 +24,6 @@ using namespace std;
 // prototype de main
 void Dessiner();
 void initGL();
-void testsUnit();
 
 // Declaration de globales
 double angleZ = 0;
@@ -251,120 +249,4 @@ void initGL() {
 	glFrontFace(GL_CW);
 	glShadeModel(GL_SMOOTH);
     initHud();
-}
-
-
-/***************************
-* TESTS UNITAIRES
-***************************/
-
-
-void testsUnit() {
-
-    // Partie debug LOAD/EXPORT BRAIN.
-    myMonde.createIndividus(1);
-    myMonde.createItems(1);
-
-    printf("Avant lexport:\n");
-    myMonde.individus[0].brain.drawBrainConsole();      //Render matrice
-
-    vector<int> poids = myMonde.individus[0].brain.exportVectorPoids(); // export matrice
-
-    myMonde.individus[0].brain.initRandomPoids();       // random poids
-
-    myMonde.individus[0].brain.importVectorPoids(poids);    // load poids
-
-    printf("\n\n\nApres Le Load:\n");
-    myMonde.individus[0].brain.drawBrainConsole();      // render matrice
-
-
-    string strPoids="";
-
-    strPoids = myMonde.individus[0].brain.exportStringVector(poids, 8); // exmport de la chaine
-    printf("La chaine de carractere fait: %zu\n\n", strPoids.size());
-
-
-    myMonde.individus[0].brain.initRandomPoids(); // random poids
-    printf("avant le importStringVect\n");
-
-    // cout<<strPoids<<endl;
-
-    vector<int> ttmp = myMonde.individus[0].brain.importStringVector(strPoids, 8);
-
-    BinaryConverter bin;
-    bin.printBinary(ttmp);
-
-    printf("loaded matrice\n");
-    myMonde.individus[0].brain.importVectorPoids(ttmp);    // load poids
-    myMonde.individus[0].brain.drawBrainConsole();      // render matrice
-
-
-   // printf("%s", strPoids);
-    //cout<<strPoids<<endl;
-
-    //* test de normalisation
-    /*
-    printf("\nAvant le normalize:\n");
-    BinaryConverter bin;
-    vector<bool> test = bin.toBinaryConvert(255);
-    bin.printBinary(test);
-
-
-    printf("\nApres le normalize:\n");
-    vector<bool> test2 = bin.normalizeBinary(test, 10);
-    bin.printBinary(test2);
-    */
-
-    //myMonde.createIndividus(100);
-    //myMonde.createItems(20);
-
-
-    // myMonde.saveIndividus("fichiertest.txt");
-    // myMonde.loadIndividus("fichiertest.txt");
-
-    // evolution
-
-    /*
-    myEvolution.setIndividus(myMonde.individus);
-
-    myEvolution.createNewGeneration();
-
-    myMonde.individus.clear();
-    myMonde.individus = myEvolution.newGenerationIndividus;
-
-    myMonde.saveIndividus("apres_evolution.txt");
-
-*/
-
-/*
-    // Test fonctions de croisement
-    Evolution evoTest;
-    vector<Individus> parents;
-    vector<Individus> enfants;
-    Individus p1;
-    Individus p2;
-    parents.push_back(p1);
-    parents.push_back(p2);
-
-    // test croisement deux points
-    enfants = evoTest.croisement2Individus(parents);
-
-    cout << "P1: " << parents[0].brain.exportStringBrain(8) << endl;
-    cout << "P2: " << parents[1].brain.exportStringBrain(8) << endl;
-
-    cout << "C1: " << enfants[0].brain.exportStringBrain(8) << endl;
-    cout << "C2: " << enfants[1].brain.exportStringBrain(8) << endl;
-
-    ofstream fichier("data/testCroisement.txt", ios::out | ios::trunc);
-    if (fichier) {
-        fichier << "P1: " << parents[0].brain.exportStringBrain(8) << endl;
-        fichier << "P2: " << parents[1].brain.exportStringBrain(8) << endl;
-        fichier << "C1: " << enfants[0].brain.exportStringBrain(8) << endl;
-        fichier << "C2: " << enfants[1].brain.exportStringBrain(8) << endl;
-
-    }
-     exit(0);
-*/
-
-
 }

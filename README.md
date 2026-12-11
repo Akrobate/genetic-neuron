@@ -39,3 +39,9 @@ Run (a graphical session is required; SDL opens a window):
 ```bash
 ./bin/genetic-neuron
 ```
+
+Unit tests (brain export and import, no window):
+
+```bash
+g++ -o bin/brain-tests tests/brain.cpp src/PerceptronBrain.cpp src/BinaryConverter.cpp && ./bin/brain-tests
+```
