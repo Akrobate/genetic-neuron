@@ -246,7 +246,6 @@ void Individus::draw() {
         glVertex3d( 0, 0, height);
     glEnd();
 
-    // Positionnement du moniteur Sensor
     glRotated(90, 0,0,1);
     glTranslated(-0.75,-1,1);
     glScaled(0.25,0.25,0.25);
@@ -289,7 +288,6 @@ void Individus::updateFrontalSensor(vector<Item> items) {
             y = this->y - items[i].y;
             dist = sqrt((x*x) + (y*y));
 
-            // 2. Trouve le plus proche parmi les items devant
             double _angle = (atan2(this->x - items[i].x , this->y - items[i].y) / M_PI *180) + 180;
             double _angleR = (_angle + this->angle) ;
 
@@ -298,7 +296,6 @@ void Individus::updateFrontalSensor(vector<Item> items) {
             }
             _angleR -= 90;
 
-            // Visibilité entre -90 et 90
             if ((_angleR < 90) && (_angleR > -90)) {
               if (!visible || dist <= minDist) {
                   minDist = dist;
@@ -310,8 +307,7 @@ void Individus::updateFrontalSensor(vector<Item> items) {
 
         }
 
-    // 3. Stoque la data dans le sensor
-    angleR += 90;      // variation entre 0 et180°
+    angleR += 90;
     int step = 0;
 
     int sSize = this->frontalSensor.size();
@@ -330,5 +326,5 @@ void Individus::updateFrontalSensor(vector<Item> items) {
             this->frontalSensor[i] = 0;
         }
     }
-   //this->frontalSensor
+
 }

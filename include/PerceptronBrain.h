@@ -1,7 +1,6 @@
 #ifndef PERCEPTRONBRAIN_H
 #define PERCEPTRONBRAIN_H
 
-
 #include <cstdlib>
 #include <math.h>
 #include <vector>
@@ -10,7 +9,6 @@
 #include <string>
 
 #include "BinaryConverter.h"
-
 
 using namespace std;
 
@@ -36,7 +34,6 @@ class PerceptronBrain
 
         string exportStringBrain(int normValue);
         void importStringBrain(string import, int normValue);
-
 
     protected:
     private:

@@ -21,19 +21,19 @@
 
 using namespace std;
 
-// prototype de main
 void Dessiner();
 void initGL();
 
-// Declaration de globales
 double angleZ = 0;
 double angleX = 0;
 Monde myMonde;
 Individus myIndividus;
 
+
 Individus tousIndividus[100];
 Item myItem;
 Evolution myEvolution;
+
 
 bool play = true;
 int camMode = 0;
@@ -44,6 +44,7 @@ int execSpeed = execSpeeds[0];
 string generationName = "test2";
 bool showScores = false;
 vector<int> generationScores;
+
 
 static void loadScores(vector<int>& scores) {
     for (int n = 1; ; n++) {
@@ -64,11 +65,13 @@ static void loadScores(vector<int>& scores) {
     }
 }
 
+
 static void setExecSpeed(int next) {
     if (next < 0 || next >= execSpeedCount) return;
     speedIndex = next;
     execSpeed = execSpeeds[speedIndex];
 }
+
 
 int main(int argc, char *argv[]) {
 
@@ -78,8 +81,8 @@ int main(int argc, char *argv[]) {
     Uint32 current_time,ellapsed_time;
     Uint32 start_time, generationDuration;
 
-    generationDuration = 1000; // Une seconde
-    generationDuration *= 60; // Une minute
+    generationDuration = 1000;
+    generationDuration *= 60;
     //generationDuration *= 5; // 5 minutes
     int stepsPerGeneration = generationDuration / 10; // 10 ms par frame a x1
     int generationSteps = 0;
@@ -137,10 +140,6 @@ int main(int argc, char *argv[]) {
         ellapsed_time = current_time - last_time;
         last_time = current_time;
 
-  //    angleZ += 0.05 * ellapsed_time;
-  //    angleX += 0.05 * ellapsed_time;
-
-
         if (play) {
             for (int s = 0; s < execSpeed; s++) {
                 myMonde.step();
@@ -177,12 +176,8 @@ int main(int argc, char *argv[]) {
         {
             SDL_Delay(10 - ellapsed_time);
 
-        } else {
-           // printf("time: %d \n", (10 - ellapsed_time));
         }
-
     }
-
     return 0;
 }
 

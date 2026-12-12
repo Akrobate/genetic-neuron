@@ -1,5 +1,7 @@
 #include "../include/PerceptronBrain.h"
 
+PerceptronBrain::~PerceptronBrain() {}
+
 PerceptronBrain::PerceptronBrain() {
     // a basculer dans un constructeur plus sexy avec parametres
     this->in.assign(6,0);
@@ -13,10 +15,10 @@ PerceptronBrain::PerceptronBrain() {
     this->poids.assign(this->nbOut, _tmp);
 }
 
+
 void PerceptronBrain::drawBrainConsole() {
     int inSize = this->in.size();
     int outSize = this->out.size();
-
 
     for (int i = 0; i < outSize; i++) {
         for (int j = 0; j < inSize; j++) {
@@ -24,8 +26,8 @@ void PerceptronBrain::drawBrainConsole() {
         }
         printf("\n");
     }
-
 }
+
 
 void PerceptronBrain::initRandomPoids() {
     for (int i=0; i < nbOut; i++) {
@@ -34,6 +36,7 @@ void PerceptronBrain::initRandomPoids() {
         }
     }
 }
+
 
 void PerceptronBrain::think() {
 
@@ -54,9 +57,6 @@ void PerceptronBrain::think() {
     }
 }
 
-PerceptronBrain::~PerceptronBrain() {
-    //dtor
-}
 
 vector<int> PerceptronBrain::exportVectorPoids() {
     int inSize = this->in.size();
@@ -70,6 +70,7 @@ vector<int> PerceptronBrain::exportVectorPoids() {
     }
     return result;
 }
+
 
 void PerceptronBrain::importVectorPoids(vector<int> import) {
     int inSize = this->in.size();
@@ -91,7 +92,6 @@ string PerceptronBrain::exportStringVector(vector<int> vect, int normValue) {
     BinaryConverter bin;
     vector<bool> localBinary;
 
-
     for (int i = 0; i < vect.size(); i ++ ) {
         localBinary = bin.toBinaryConvert((unsigned int)(vect[i]+128));
         localBinary = bin.normalizeBinary(localBinary, normValue);
@@ -106,7 +106,6 @@ string PerceptronBrain::exportStringVector(vector<int> vect, int normValue) {
         }
     }
     return result;
-
 }
 
 
@@ -135,8 +134,8 @@ vector<int> PerceptronBrain::importStringVector(string import, int normValue) {
     return result;
 }
 
-string PerceptronBrain::exportStringBrain(int normValue) {
 
+string PerceptronBrain::exportStringBrain(int normValue) {
     vector<int> brain = this->exportVectorPoids();
     string result = this->exportStringVector(brain,normValue);
     return result;
@@ -144,7 +143,6 @@ string PerceptronBrain::exportStringBrain(int normValue) {
 
 
 void PerceptronBrain::importStringBrain(string import, int normValue) {
-
     vector<int> brain = this->importStringVector(import, normValue);
     this->importVectorPoids(brain);
 }

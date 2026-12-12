@@ -23,7 +23,6 @@ void Monde::clearEat() {
 
 
 void Monde::checkEat() {
-
     //penser a implementer le compteur de bouffe
     for (int i =0; i < this->individus.size(); i++) {
         for (int j = 0; j < this->items.size(); j++) {
@@ -34,10 +33,8 @@ void Monde::checkEat() {
             }
         }
     }
-
-
-
 }
+
 
 void Monde::respawnItems() {
     int actualsize = this->items.size();
@@ -220,9 +217,6 @@ void Monde::loadIndividus(string filename) {
 }
 
 
-
-
-
 void Monde::step() {
     for(int i=0; i < this->individus.size(); i++) {
         this->individus[i].moove();
@@ -231,6 +225,7 @@ void Monde::step() {
     this->checkEat();
     this->respawnItems();
 }
+
 
 void Monde::draw() {
     this->drawTerrain();
@@ -265,4 +260,3 @@ void Monde::drawTerrain() {
     glEnd();
     glPopMatrix();
 }
-
