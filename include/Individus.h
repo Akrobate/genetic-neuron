@@ -1,8 +1,6 @@
 #ifndef INDIVIDUS_H
 #define INDIVIDUS_H
 
-
-
 #include <SDL/SDL.h>
 #include <GL/gl.h>
 #include <GL/glu.h>
@@ -58,4 +56,4 @@ class Individus
 
 };
 
-#endif // INDIVIDUS_H
+#endif

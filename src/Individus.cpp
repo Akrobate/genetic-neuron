@@ -3,48 +3,35 @@
 #define M_PI  3.14159265358979323846
 
 
-Individus::Individus()
-{
-//ctor
+Individus::Individus() {
     this->x = 0;
     this->y = 0;
     this->angle = 0;
-
     this->eaten = 0;
 
-    // Initialisation du cerveau
     this->brain.initRandomPoids();
 
-    // 6 etant le nombre de sensors
     this->frontalSensor.assign(6,0);
 
-    // 6 etant le nombre de neuroes de sortie de deplacement 3 par moteur encodage 8bits
     this->motors.assign(6,0);
 
-    // Positionnement aléatoire de l'individus
-    if (1) {
-        this->x = 500 - rand()%1000;
-        this->y = 500 - rand()%1000;
-        this->angle = rand()%360;
-    }
+    this->x = 500 - rand()%1000;
+    this->y = 500 - rand()%1000;
+    this->angle = rand()%360;
 
+    this->motors[0] = rand()%2;
+    this->motors[1] = rand()%2;
+    this->motors[2] = rand()%2;
 
-    // Initialisation aléatoire du moteur
-    if (1) {
-        this->motors[0] = rand()%2;
-        this->motors[1] = rand()%2;
-        this->motors[2] = rand()%2;
-
-        this->motors[3] = rand()%2;
-        this->motors[4] = rand()%2;
-        this->motors[5] = rand()%2;
-    }
+    this->motors[3] = rand()%2;
+    this->motors[4] = rand()%2;
+    this->motors[5] = rand()%2;
 }
 
-Individus::~Individus()
-{
-    //dtor
+
+Individus::~Individus() {
 }
+
 
 void Individus::eat() {
     this->eaten++;
@@ -80,11 +67,13 @@ void Individus::avance(double vitesse) {
     }
 }
 
+
 void Individus::tourneDroite(double vitesse) {
 
     this->angle -= vitesse;
     this->avance(vitesse / 4);
 }
+
 
 void Individus::tourneGauche(double vitesse) {
 
@@ -94,7 +83,6 @@ void Individus::tourneGauche(double vitesse) {
 
 
 void Individus::deplacementAleatoire() {
-
     switch (rand()%3) {
         case 1:
             this->avance( ((double)(rand()%1000)) / 1000 ) ;
@@ -108,10 +96,11 @@ void Individus::deplacementAleatoire() {
     }
 }
 
-void Individus::moove() {
 
+void Individus::moove() {
      this->neuronalBrainMoove();
 }
+
 
 void Individus::deplacementMotors() {
 
@@ -145,27 +134,11 @@ void Individus::deplacementMotors() {
         this->avance(vitesseLeftMotor/step);
     }
 
-    // Cas peut etre a gerer avec un neurone en plus (neurone:"jenevoisrien")
     if (vitesseLeftMotor == 0 && vitesseRightMotor == 0) {
         this->deplacementAleatoire();
     }
 }
 
-/*
-
-101010101010101010101010101010101010101010101010101010101010101010101010
-101010101010101010101010101010101010101010101010101010101010101010101010
-101010101010101010101010101010101010101010101010101010101010101010101010
-101010101010101010101010101010101010101010101010101010101010101010101010
-
-
-101010101010101010101010101010101010101010101010
-101010101010101010101010101010101010101010101010
-101010101010101010101010101010101010101010101010
-101010101010101010101010101010101010101010101010
-101010101010101010101010101010101010101010101010
-101010101010101010101010101010101010101010101010
-*/
 
 void Individus::neuronalBrainMoove() {
     this->brain.in = this->frontalSensor;
@@ -173,6 +146,7 @@ void Individus::neuronalBrainMoove() {
     this->motors = this->brain.out;
     this->deplacementMotors();
 }
+
 
 void Individus::logicalBrainMoove() {
 
@@ -208,6 +182,7 @@ void Individus::logicalBrainMoove() {
 
    this->avance(1);
 }
+
 
 void Individus::draw() {
 
@@ -253,6 +228,7 @@ void Individus::draw() {
     glPopMatrix();
 }
 
+
 void Individus::drawFrontalSensor() {
    int sSize = this->frontalSensor.size();
 
@@ -274,38 +250,39 @@ void Individus::drawFrontalSensor() {
 
 void Individus::updateFrontalSensor(vector<Item> items) {
 
-        double tmp = 0;
-        double x;
-        double y;
-        double dist;
-        double minDist = 0;
-        int keyLePlusProche = 0;
-        bool visible = false;
-        double angleR = -1;
+    double tmp = 0;
+    double x;
+    double y;
+    double dist;
+    double minDist = 0;
+    int keyLePlusProche = 0;
+    bool visible = false;
+    double angleR = -1;
 
-        for (int i=0; i < items.size(); i++) {
-            x = this->x - items[i].x;
-            y = this->y - items[i].y;
-            dist = sqrt((x*x) + (y*y));
+    for (int i=0; i < items.size(); i++) {
+        x = this->x - items[i].x;
+        y = this->y - items[i].y;
+        dist = sqrt((x*x) + (y*y));
 
-            double _angle = (atan2(this->x - items[i].x , this->y - items[i].y) / M_PI *180) + 180;
-            double _angleR = (_angle + this->angle) ;
+        double _angle = (atan2(this->x - items[i].x , this->y - items[i].y) / M_PI *180) + 180;
+        double _angleR = (_angle + this->angle) ;
 
-            if (_angleR > 360) {
-                _angleR -= 360;
-            }
-            _angleR -= 90;
-
-            if ((_angleR < 90) && (_angleR > -90)) {
-              if (!visible || dist <= minDist) {
-                  minDist = dist;
-                  keyLePlusProche = i;
-                  visible = true;
-                  angleR = _angleR;
-              }
-            }
-
+        if (_angleR > 360) {
+            _angleR -= 360;
         }
+        _angleR -= 90;
+
+        if (
+            (_angleR < 90)
+            && (_angleR > -90)
+            && (!visible || dist <= minDist)
+        ) {
+            minDist = dist;
+            keyLePlusProche = i;
+            visible = true;
+            angleR = _angleR;
+        }
+    }
 
     angleR += 90;
     int step = 0;
@@ -326,5 +303,4 @@ void Individus::updateFrontalSensor(vector<Item> items) {
             this->frontalSensor[i] = 0;
         }
     }
-
 }
