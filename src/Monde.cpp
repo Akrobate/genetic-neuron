@@ -9,11 +9,6 @@ Monde::Monde() {
     this->filepath = "data/";
 }
 
-Monde::~Monde() {
-    //dtor
-}
-
-
 void Monde::clearEat() {
     // individus clear scores
     for (int i = 0; i < this->individus.size(); i++) {

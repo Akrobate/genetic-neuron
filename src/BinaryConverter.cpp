@@ -5,12 +5,6 @@ BinaryConverter::BinaryConverter()
     //ctor
 }
 
-BinaryConverter::~BinaryConverter()
-{
-    //dtor
-}
-
-
 void BinaryConverter::printBinary() {
 
     for (int i = 0; i < this->binaryTab.size(); i++) {

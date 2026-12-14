@@ -1,5 +1,4 @@
-#ifndef EVOLUTION_H
-#define EVOLUTION_H
+#pragma once
 
 #include <vector>
 #include <math.h>
@@ -9,7 +8,6 @@ class Evolution
 {
     public:
         Evolution();
-        virtual ~Evolution();
 
         vector<Individus> individus;
         int countIndividus;
@@ -41,5 +39,3 @@ class Evolution
     protected:
     private:
 };
-
-#endif // EVOLUTION_H

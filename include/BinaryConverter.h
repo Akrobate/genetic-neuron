@@ -1,5 +1,4 @@
-#ifndef BINARYCONVERTER_H
-#define BINARYCONVERTER_H
+#pragma once
 
 #include <cstdlib>
 #include <math.h>
@@ -16,7 +15,6 @@ class BinaryConverter
         int decimalInt;
 
         BinaryConverter();
-        virtual ~BinaryConverter();
         void printBinary();
         void printBinary(vector<bool> vect);
         void printBinary(vector<int> vect);
@@ -29,5 +27,3 @@ class BinaryConverter
     protected:
     private:
 };
-
-#endif // BINARYCONVERTER_H

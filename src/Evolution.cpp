@@ -6,10 +6,6 @@ Evolution::Evolution(){
     this->mutationIndice = 10;
 }
 
-Evolution::~Evolution(){
-    //dtor
-}
-
 void Evolution::setIndividus(vector <Individus> individus) {
     this->individus = individus;
     this->countIndividus = individus.size();

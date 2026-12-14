@@ -1,5 +1,4 @@
-#ifndef ITEM_H
-#define ITEM_H
+#pragma once
 
 #include <SDL/SDL.h>
 #include <GL/gl.h>
@@ -13,11 +12,9 @@ class Item {
         double y;
         double size;
         Item();
-        virtual ~Item();
         void draw();
         void positionAleatoire(double xmax,double  ymax,double  xmin,double ymin);
     protected:
     private:
         double angle;
 };
-#endif // ITEM_H

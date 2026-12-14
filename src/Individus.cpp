@@ -29,10 +29,6 @@ Individus::Individus() {
 }
 
 
-Individus::~Individus() {
-}
-
-
 void Individus::eat() {
     this->eaten++;
 }

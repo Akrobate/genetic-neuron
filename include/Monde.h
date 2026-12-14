@@ -1,5 +1,4 @@
-#ifndef MONDE_H
-#define MONDE_H
+#pragma once
 
 #include <SDL/SDL.h>
 #include <GL/gl.h>
@@ -22,8 +21,6 @@ class Monde
 {
     public:
         Monde();
-
-        virtual ~Monde();
         void draw();
         void step();
         void drawTerrain();
@@ -57,5 +54,3 @@ class Monde
 
         int duration;
 };
-
-#endif // MONDE_H

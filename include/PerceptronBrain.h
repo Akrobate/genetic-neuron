@@ -1,5 +1,4 @@
-#ifndef PERCEPTRONBRAIN_H
-#define PERCEPTRONBRAIN_H
+#pragma once
 
 #include <cstdlib>
 #include <math.h>
@@ -21,7 +20,6 @@ class PerceptronBrain
         vector<bool> out;
 
         PerceptronBrain();
-        virtual ~PerceptronBrain();
         void initRandomPoids();
         void think();
         void drawBrainConsole();
@@ -40,5 +38,3 @@ class PerceptronBrain
         int nbIn;
         int nbOut;
 };
-
-#endif // PERCEPTRONBRAIN_H

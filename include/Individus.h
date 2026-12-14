@@ -1,5 +1,4 @@
-#ifndef INDIVIDUS_H
-#define INDIVIDUS_H
+#pragma once
 
 #include <SDL/SDL.h>
 #include <GL/gl.h>
@@ -30,7 +29,6 @@ class Individus
         int eaten;
 
         Individus();
-        virtual ~Individus();
         void draw();
         void drawFrontalSensor();
 
@@ -55,5 +53,3 @@ class Individus
     private:
 
 };
-
-#endif
