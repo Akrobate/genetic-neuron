@@ -41,7 +41,6 @@ class Individus
         void deplacementMotors();
 
         void deplacementAleatoire();
-        void logicalBrainMoove();
 
         void neuronalBrainMoove();
 

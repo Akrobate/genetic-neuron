@@ -14,19 +14,6 @@ PerceptronBrain::PerceptronBrain() {
 }
 
 
-void PerceptronBrain::drawBrainConsole() {
-    int inSize = this->in.size();
-    int outSize = this->out.size();
-
-    for (int i = 0; i < outSize; i++) {
-        for (int j = 0; j < inSize; j++) {
-            printf("%d ", this->poids[i][j]);
-        }
-        printf("\n");
-    }
-}
-
-
 void PerceptronBrain::initRandomPoids() {
     for (int i=0; i < nbOut; i++) {
         for (int j=0; j < nbIn; j++) {

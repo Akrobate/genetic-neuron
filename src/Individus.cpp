@@ -144,42 +144,6 @@ void Individus::neuronalBrainMoove() {
 }
 
 
-void Individus::logicalBrainMoove() {
-
-    int sSize = this->frontalSensor.size();
-    int r = -1;
-
-    for (int i=0; i<sSize; i++) {
-        if (this->frontalSensor[i]==true) {
-            r = i;
-        }
-    }
-
-    switch (r) {
-        case 0:
-            this->tourneGauche(7);
-        break;
-        case 1:
-            this->tourneGauche(3);
-        break;
-        case 2:
-            this->tourneGauche(0.5);
-        break;
-        case 3:
-            this->tourneDroite(0.5);
-        break;
-        case 4:
-            this->tourneDroite(3);
-        break;
-        case 5:
-            this->tourneDroite(7);
-        break;
-    }
-
-   this->avance(1);
-}
-
-
 void Individus::draw() {
 
     double height = 1.5;

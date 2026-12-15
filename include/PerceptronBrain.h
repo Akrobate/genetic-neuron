@@ -3,7 +3,6 @@
 #include <cstdlib>
 #include <math.h>
 #include <vector>
-#include <stdio.h>
 #include <iostream>
 #include <string>
 
@@ -22,7 +21,6 @@ class PerceptronBrain
         PerceptronBrain();
         void initRandomPoids();
         void think();
-        void drawBrainConsole();
 
         vector<int> exportVectorPoids();
         void importVectorPoids(vector<int> import);
