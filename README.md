@@ -31,7 +31,7 @@ From the project root:
 
 ```bash
 mkdir -p bin
-g++ -o bin/genetic-neuron main.cpp src/*.cpp $(sdl-config --cflags --libs) -lSDL_ttf -lGL -lGLU
+g++ -std=c++20 -o bin/genetic-neuron main.cpp src/*.cpp $(sdl-config --cflags --libs) -lSDL_ttf -lGL -lGLU
 ```
 
 Run (a graphical session is required; SDL opens a window):

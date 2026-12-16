@@ -6,6 +6,7 @@
 #include <vector>
 
 #include <iostream>
+#include <numbers>
 #include <string>
 #include <sstream>
 #include <fstream>
@@ -16,8 +17,6 @@
 #include "include/Item.h"
 
 #include "include/Hud.h"
-
-#define M_PI  3.14159265358979323846
 
 using namespace std;
 
@@ -212,7 +211,7 @@ void Dessiner() {
              lang = myMonde.individus[0].angle;
              lx = myMonde.individus[0].x;
              ly = myMonde.individus[0].y;
-            gluLookAt(lx,ly,100, lx + 20 * cos(lang / 180 * M_PI), ly + 20 *  sin(lang / 180 * M_PI), 1 , 0,0,1);
+            gluLookAt(lx,ly,100, lx + 20 * cos(lang / 180 * std::numbers::pi), ly + 20 *  sin(lang / 180 * std::numbers::pi), 1 , 0,0,1);
         break;
 
     }

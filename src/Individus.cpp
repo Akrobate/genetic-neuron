@@ -1,6 +1,6 @@
 #include "../include/Individus.h"
 
-#define M_PI  3.14159265358979323846
+#include <numbers>
 
 
 Individus::Individus() {
@@ -36,8 +36,8 @@ void Individus::eat() {
 
 void Individus::avance(double vitesse) {
 
-    double xn = this->x + (cos(this->angle * M_PI / 180) * vitesse);
-    double yn = this->y + (sin(this->angle * M_PI / 180) * vitesse);
+    double xn = this->x + (cos(this->angle * std::numbers::pi / 180) * vitesse);
+    double yn = this->y + (sin(this->angle * std::numbers::pi / 180) * vitesse);
 
     this->x = xn;
     this->y = yn;
@@ -224,7 +224,7 @@ void Individus::updateFrontalSensor(vector<Item> items) {
         y = this->y - items[i].y;
         dist = sqrt((x*x) + (y*y));
 
-        double _angle = (atan2(this->x - items[i].x , this->y - items[i].y) / M_PI *180) + 180;
+        double _angle = (atan2(this->x - items[i].x , this->y - items[i].y) / std::numbers::pi *180) + 180;
         double _angleR = (_angle + this->angle) ;
 
         if (_angleR > 360) {
