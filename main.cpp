@@ -114,12 +114,11 @@ int main(int argc, char *argv[]) {
                                 camMode = 0;
                             }
                         break;
-                        case SDLK_DOWN:
-                            if (play) {
-                                play = false;
-                            } else {
-                                play = true;
-                            }
+                        case SDLK_p:
+                            play = !play;
+                        break;
+                        case SDLK_ESCAPE:
+                            exit(0);
                         break;
                         case SDLK_g:
                             showScores = !showScores;
