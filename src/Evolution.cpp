@@ -15,8 +15,6 @@ vector<int> Evolution::select2Individus() {
     vector<int> eaten;
     vector<int> wheel;
 
-    vector<Individus> choisen;
-
     int choisen1;
     int choisen2;
 
@@ -248,7 +246,6 @@ void Evolution::createNewGeneration() {
 
 
     int _max;
-    int _lastMax;
     int _maxid;
 
     vector<Individus> localInd;

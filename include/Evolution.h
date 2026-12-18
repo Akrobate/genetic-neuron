@@ -12,7 +12,6 @@ class Evolution
         vector<Individus> individus;
         int countIndividus;
 
-        vector<int> parents;
         vector<Individus> children;
 
         // mutation indice est un indice sur 100 correspondant au pourcentage de mutation a appliquer

@@ -46,11 +46,7 @@ vector<bool> BinaryConverter::toBinaryConvert(int unsigned decimalInt) {
         vector<bool> result;
         vector<bool> reversedBin;
 
-        int x=0;
-        int i;
         int reste=0;
-        int binaire=0;
-
 
         valeur = decimalInt;
 
@@ -63,7 +59,6 @@ vector<bool> BinaryConverter::toBinaryConvert(int unsigned decimalInt) {
                 result.push_back(false);
             }
 
-            x++;
             valeur = valeur/2;
         }
 

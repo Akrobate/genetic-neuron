@@ -98,7 +98,6 @@ vector<int> PerceptronBrain::importStringVector(string import, int normValue) {
 
     vector<int> result;
     vector<bool> localBinary;
-    int j = 0;
     BinaryConverter bin;
     int tmpV;
 

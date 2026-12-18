@@ -13,7 +13,7 @@ class Item {
         double size;
         Item();
         void draw();
-        void positionAleatoire(double xmax,double  ymax,double  xmin,double ymin);
+        void positionAleatoire(double xmax,double  ymax,double  xmin);
     protected:
     private:
         double angle;

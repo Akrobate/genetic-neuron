@@ -210,12 +210,10 @@ void Individus::drawFrontalSensor() {
 
 void Individus::updateFrontalSensor(vector<Item> items) {
 
-    double tmp = 0;
     double x;
     double y;
     double dist;
     double minDist = 0;
-    int keyLePlusProche = 0;
     bool visible = false;
     double angleR = -1;
 
@@ -238,7 +236,6 @@ void Individus::updateFrontalSensor(vector<Item> items) {
             && (!visible || dist <= minDist)
         ) {
             minDist = dist;
-            keyLePlusProche = i;
             visible = true;
             angleR = _angleR;
         }

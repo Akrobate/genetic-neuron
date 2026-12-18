@@ -23,16 +23,7 @@ using namespace std;
 void Dessiner();
 void initGL();
 
-double angleZ = 0;
-double angleX = 0;
 Monde myMonde;
-Individus myIndividus;
-
-
-Individus tousIndividus[100];
-Item myItem;
-Evolution myEvolution;
-
 
 bool play = true;
 int camMode = 0;

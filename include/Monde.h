@@ -51,6 +51,4 @@ class Monde
         double sizeX;
         double sizeY;
         double stepXY;
-
-        int duration;
 };

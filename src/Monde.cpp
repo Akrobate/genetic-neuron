@@ -35,7 +35,7 @@ void Monde::respawnItems() {
     int actualsize = this->items.size();
     if (actualsize < this->nbItems) {
         Item item;
-        item.positionAleatoire( this->sizeX / 2 , this->sizeY/2, -this->sizeX / 2, -this->sizeY / 2);
+        item.positionAleatoire( this->sizeX / 2 , this->sizeY/2, -this->sizeX / 2);
         this->items.push_back(item);
     }
 }
@@ -63,7 +63,7 @@ void Monde::createItems(int nbr) {
     this->nbItems = nbr;
     for (int i=0; i<nbr; i++) {
         Item item;
-        item.positionAleatoire( this->sizeX / 2 , this->sizeY/2, -this->sizeX / 2, -this->sizeY / 2);
+        item.positionAleatoire( this->sizeX / 2 , this->sizeY/2, -this->sizeX / 2);
         this->items.push_back(item);
     }
 }

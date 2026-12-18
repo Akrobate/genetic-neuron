@@ -8,7 +8,7 @@ Item::Item()
     this->angle = 0;
 }
 
-void Item::positionAleatoire(double xmax,double  ymax, double xmin, double ymin) {
+void Item::positionAleatoire(double xmax,double  ymax, double xmin) {
     this->x = (rand()%(int)(xmax - xmin)) -xmax;
     this->y = (rand()%(int)(ymax - xmin)) -xmax;
 }
