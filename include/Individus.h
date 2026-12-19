@@ -28,7 +28,7 @@ class Individus
 
         int eaten;
 
-        Individus();
+        Individus(int nbIn = 6);
         void draw();
         void drawFrontalSensor();
 

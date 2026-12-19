@@ -29,6 +29,9 @@ int main() {
     vector<int> poids = brain.exportVectorPoids();
     assert(poids.size() == 36);
 
+    PerceptronBrain wide(8);
+    assert(wide.exportVectorPoids().size() == 48);
+
     brain.initRandomPoids();
     brain.importVectorPoids(poids);
     expectSame(poids, brain.exportVectorPoids());

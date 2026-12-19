@@ -1,8 +1,7 @@
 #include "../include/PerceptronBrain.h"
 
-PerceptronBrain::PerceptronBrain() {
-    // a basculer dans un constructeur plus sexy avec parametres
-    this->in.assign(6,0);
+PerceptronBrain::PerceptronBrain(int nbIn) {
+    this->in.assign(nbIn,0);
     this->out.assign(6,0);
 
     vector<int> _tmp;

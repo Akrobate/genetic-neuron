@@ -3,7 +3,7 @@
 #include <numbers>
 
 
-Individus::Individus() {
+Individus::Individus(int nbIn) : brain(nbIn) {
     this->x = 0;
     this->y = 0;
     this->angle = 0;
@@ -11,7 +11,7 @@ Individus::Individus() {
 
     this->brain.initRandomPoids();
 
-    this->frontalSensor.assign(6,0);
+    this->frontalSensor.assign(nbIn,0);
 
     this->motors.assign(6,0);
 

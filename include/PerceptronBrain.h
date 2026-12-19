@@ -18,7 +18,7 @@ class PerceptronBrain
         vector<bool> in;
         vector<bool> out;
 
-        PerceptronBrain();
+        PerceptronBrain(int nbIn = 6);
         void initRandomPoids();
         void think();
 
