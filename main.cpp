@@ -25,13 +25,18 @@ void initGL();
 
 Monde myMonde;
 
-bool play = true;
-int camMode = 0;
+const string generationName = "test2";
+const int nbIndividus = 100;
+const int nbItems = 20;
+const int generationSeconds = 60;
+const int frameMs = 10;
 const int execSpeeds[] = {1, 2, 5, 10, 100};
 const int execSpeedCount = 5;
+
+bool play = true;
+int camMode = 0;
 int speedIndex = 0;
 int execSpeed = execSpeeds[0];
-string generationName = "test2";
 bool showScores = false;
 vector<int> generationScores;
 
@@ -69,17 +74,13 @@ int main(int argc, char *argv[]) {
     initGL();
     Uint32 last_time = SDL_GetTicks();
     Uint32 current_time,ellapsed_time;
-    Uint32 start_time, generationDuration;
-
-    generationDuration = 1000;
-    generationDuration *= 60;
-    //generationDuration *= 5; // 5 minutes
-    int stepsPerGeneration = generationDuration / 10; // 10 ms par frame a x1
+    Uint32 start_time;
+    int stepsPerGeneration = generationSeconds * 1000 / frameMs;
     int generationSteps = 0;
 
     if (!myMonde.loadLastGeneration(generationName)) {
-        myMonde.createIndividus(100);
-        myMonde.createItems(20);
+        myMonde.createIndividus(nbIndividus);
+        myMonde.createItems(nbItems);
     }
 
     printf("GENERATion:%d", myMonde.generation);
@@ -161,9 +162,9 @@ int main(int argc, char *argv[]) {
         }
         Dessiner();
         ellapsed_time = SDL_GetTicks() - start_time;
-        if (ellapsed_time < 10)
+        if (ellapsed_time < frameMs)
         {
-            SDL_Delay(10 - ellapsed_time);
+            SDL_Delay(frameMs - ellapsed_time);
 
         }
     }
@@ -198,9 +199,9 @@ void Dessiner() {
             gluLookAt(lx,ly,100, 0,0,0, 0,0,1);
         break;
         case 4:
-             lang = myMonde.individus[0].angle;
-             lx = myMonde.individus[0].x;
-             ly = myMonde.individus[0].y;
+            lang = myMonde.individus[0].angle;
+            lx = myMonde.individus[0].x;
+            ly = myMonde.individus[0].y;
             gluLookAt(lx,ly,100, lx + 20 * cos(lang / 180 * std::numbers::pi), ly + 20 *  sin(lang / 180 * std::numbers::pi), 1 , 0,0,1);
         break;
 
