@@ -27,10 +27,10 @@ int main() {
     brain.initRandomPoids();
 
     vector<int> poids = brain.exportVectorPoids();
-    assert(poids.size() == 36);
+    assert(poids.size() == 84);
 
     PerceptronBrain wide(8);
-    assert(wide.exportVectorPoids().size() == 48);
+    assert(wide.exportVectorPoids().size() == 112);
 
     brain.initRandomPoids();
     brain.importVectorPoids(poids);

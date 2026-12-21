@@ -8,7 +8,6 @@
 #include <vector>
 
 #include "Item.h"
-#include "BinaryConverter.h"
 #include "PerceptronBrain.h"
 
 using namespace std;
@@ -20,7 +19,7 @@ class Individus
         PerceptronBrain brain;
 
         vector<bool> frontalSensor; // capteur a l'avant: 001000
-        vector<bool> motors;    // moteur 000 000 premier 3bits moteur gauche 3 derniers bits moteur droite
+        vector<bool> motors;    // 7 premiers bits moteur droit, 7 derniers moteur gauche ; chaque bit allume ajoute 1
 
         double x;
         double y;

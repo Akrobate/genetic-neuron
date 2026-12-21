@@ -13,19 +13,11 @@ Individus::Individus(int nbIn) : brain(nbIn) {
 
     this->frontalSensor.assign(nbIn,0);
 
-    this->motors.assign(6,0);
+    this->motors.assign(this->brain.out.size(),0);
 
     this->x = 500 - rand()%1000;
     this->y = 500 - rand()%1000;
     this->angle = rand()%360;
-
-    this->motors[0] = rand()%2;
-    this->motors[1] = rand()%2;
-    this->motors[2] = rand()%2;
-
-    this->motors[3] = rand()%2;
-    this->motors[4] = rand()%2;
-    this->motors[5] = rand()%2;
 }
 
 
@@ -100,25 +92,21 @@ void Individus::moove() {
 
 void Individus::deplacementMotors() {
 
-    vector<bool> rightMotor;
-    vector<bool> leftMotor;
     double step = 1.7;
 
-    int vitesseRightMotor;
-    int vitesseLeftMotor;
+    int vitesseRightMotor = 0;
+    int vitesseLeftMotor = 0;
     int tourneAmplitude;
 
     for(int i = 0; i < this->motors.size(); i++) {
-        if (i < (this->motors.size() / 2)) {
-            rightMotor.push_back(this->motors[i]);
-        } else {
-            leftMotor.push_back(this->motors[i]);
+        if (this->motors[i]) {
+            if (i < (this->motors.size() / 2)) {
+                vitesseRightMotor++;
+            } else {
+                vitesseLeftMotor++;
+            }
         }
     }
-
-    BinaryConverter bin;
-    vitesseLeftMotor = bin.toDecimalConvert(leftMotor);
-    vitesseRightMotor = bin.toDecimalConvert(rightMotor);
 
     if (vitesseLeftMotor > vitesseRightMotor) {
         tourneAmplitude = vitesseLeftMotor - vitesseRightMotor;

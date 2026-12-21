@@ -6,7 +6,7 @@ Implemented in C++.
 
 Creatures learn to eat by evolving a small neural network.
 
-Each creature has a perceptron with no hidden layer: 6 inputs, 6 outputs, integer weights from -128 to 127. A frontal sensor looks at the nearest food in the half-circle ahead and turns on one of the 6 bits, according to the angle. If nothing is visible, all 6 bits stay 0. The network sums the weights of the active inputs; an output is 1 when the sum is positive. Those 6 bits are two 3-bit motors (0 to 7). The faster motor turns, the slower one moves forward. If both are 0, the creature moves at random.
+Each creature has a perceptron with no hidden layer: 6 inputs, 14 outputs, integer weights from -128 to 127. A frontal sensor looks at the nearest food in the half-circle ahead and turns on one of the 6 bits, according to the angle. If nothing is visible, all 6 bits stay 0. The network sums the weights of the active inputs; an output is 1 when the sum is positive. Those 14 bits are two motors: each motor speed is the number of its 7 bits that are on (0 to 7). The faster motor turns, the slower one moves forward. If both are 0, the creature moves at random.
 
 The world is 1000×1000. On startup, if no `data/test2-<n>.txt` file exists, the program creates 20 creatures with random weights and 100 food items. Touching an item removes it and increments `eaten`. Items reappear to keep the count.
 

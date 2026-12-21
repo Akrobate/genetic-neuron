@@ -2,7 +2,7 @@
 
 PerceptronBrain::PerceptronBrain(int nbIn) {
     this->in.assign(nbIn,0);
-    this->out.assign(6,0);
+    this->out.assign(14,0);
 
     vector<int> _tmp;
     this->nbIn = this->in.size();
@@ -59,6 +59,9 @@ vector<int> PerceptronBrain::exportVectorPoids() {
 void PerceptronBrain::importVectorPoids(vector<int> import) {
     int inSize = this->in.size();
     int outSize = this->out.size();
+
+    if ((int)import.size() != inSize * outSize)
+        return;
 
     int x = 0;
     for (int i = 0; i < outSize; i++) {
