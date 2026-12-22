@@ -30,8 +30,8 @@ const int nbIndividus = 100;
 const int nbItems = 20;
 const int generationSeconds = 60;
 const int frameMs = 10;
-const int execSpeeds[] = {1, 2, 5, 10, 100};
-const int execSpeedCount = 5;
+const int execSpeeds[] = {1, 2, 5, 10, 100, 1000};
+const int execSpeedCount = 6;
 
 bool play = true;
 int camMode = 0;
