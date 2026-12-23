@@ -39,8 +39,6 @@ class Individus
 
         void deplacementMotors();
 
-        void deplacementAleatoire();
-
         void neuronalBrainMoove();
 
         void updateFrontalSensor(vector<Item> items);

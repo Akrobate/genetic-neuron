@@ -1,7 +1,9 @@
 #include "../include/PerceptronBrain.h"
 
 PerceptronBrain::PerceptronBrain(int nbIn) {
-    this->in.assign(nbIn,0);
+    // Last input is the bias: always 1, its weight is learned like the others.
+    this->in.assign(nbIn + 1, 0);
+    this->in[nbIn] = 1;
     this->out.assign(14,0);
 
     vector<int> _tmp;
@@ -25,6 +27,7 @@ void PerceptronBrain::initRandomPoids() {
 void PerceptronBrain::think() {
 
     int _total = 0;
+    this->in[nbIn - 1] = 1;
 
     for (int i = 0; i < nbOut; i++) {
         for (int j = 0; j < nbIn; j++) {

@@ -44,7 +44,7 @@ vector<int> generationScores;
 static void loadScores(vector<int>& scores) {
     for (int n = 1; ; n++) {
         ostringstream path;
-        path << "data/test-" << n << ".txt";
+        path << "data/" << generationName << "-" << n << ".txt";
         ifstream in(path.str().c_str());
         if (!in)
             break;
@@ -147,7 +147,7 @@ int main(int argc, char *argv[]) {
                 generationScores.push_back(scoreTotal);
                 ostringstream oss;
                 oss << myMonde.generation;
-                myMonde.saveIndividus("test-" + oss.str() + ".txt");
+                myMonde.saveIndividus(generationName + "-" + oss.str() + ".txt");
 
                 Evolution myEvolution;
                 myEvolution.setIndividus(myMonde.individus);

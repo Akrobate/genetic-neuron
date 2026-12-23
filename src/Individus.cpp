@@ -70,21 +70,6 @@ void Individus::tourneGauche(double vitesse) {
 }
 
 
-void Individus::deplacementAleatoire() {
-    switch (rand()%3) {
-        case 1:
-            this->avance( ((double)(rand()%1000)) / 1000 ) ;
-        break;
-        case 2:
-            this->tourneDroite( ((double)(rand()%1000))  / 100);
-        break;
-        case 0:
-            this->tourneGauche( ((double)(rand()%1000))  / 100);
-        break;
-    }
-}
-
-
 void Individus::moove() {
      this->neuronalBrainMoove();
 }
@@ -117,15 +102,13 @@ void Individus::deplacementMotors() {
         this->tourneGauche(tourneAmplitude/step);
         this->avance(vitesseLeftMotor/step);
     }
-
-    if (vitesseLeftMotor == 0 && vitesseRightMotor == 0) {
-        this->deplacementAleatoire();
-    }
 }
 
 
 void Individus::neuronalBrainMoove() {
-    this->brain.in = this->frontalSensor;
+    for (int i = 0; i < (int)this->frontalSensor.size(); i++) {
+        this->brain.in[i] = this->frontalSensor[i];
+    }
     this->brain.think();
     this->motors = this->brain.out;
     this->deplacementMotors();

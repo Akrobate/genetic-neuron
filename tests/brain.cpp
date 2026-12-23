@@ -27,12 +27,31 @@ int main() {
     brain.initRandomPoids();
 
     vector<int> poids = brain.exportVectorPoids();
-    assert(poids.size() == 84);
+    assert(brain.in.size() == 7);
+    assert(brain.in[6] == true);
+    assert(poids.size() == 98);
 
     PerceptronBrain wide(8);
-    assert(wide.exportVectorPoids().size() == 112);
+    assert(wide.in.size() == 9);
+    assert(wide.in[8] == true);
+    assert(wide.exportVectorPoids().size() == 126);
 
-    brain.initRandomPoids();
+    for (int i = 0; i < 14; i++) {
+        for (int j = 0; j < 7; j++) {
+            brain.poids[i][j] = 0;
+        }
+        brain.poids[i][6] = 10;
+    }
+    brain.think();
+    for (int i = 0; i < 14; i++)
+        assert(brain.out[i] == 1);
+
+    for (int i = 0; i < 14; i++)
+        brain.poids[i][6] = -10;
+    brain.think();
+    for (int i = 0; i < 14; i++)
+        assert(brain.out[i] == 0);
+
     brain.importVectorPoids(poids);
     expectSame(poids, brain.exportVectorPoids());
 
