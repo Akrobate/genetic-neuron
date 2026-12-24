@@ -221,7 +221,7 @@ void initGL() {
 
     SDL_Init(SDL_INIT_VIDEO);
     atexit(SDL_Quit);
-    SDL_WM_SetCaption("SDL GL Application", NULL);
+    SDL_WM_SetCaption("Genetic neuron", NULL);
     SDL_SetVideoMode(800, 600, 32, SDL_OPENGL);
 
     glMatrixMode( GL_PROJECTION );
