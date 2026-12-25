@@ -1,10 +1,12 @@
 #include "../include/PerceptronBrain.h"
 
+#include <cmath>
+
 PerceptronBrain::PerceptronBrain(int nbIn) {
     // Last input is the bias: always 1, its weight is learned like the others.
     this->in.assign(nbIn + 1, 0);
     this->in[nbIn] = 1;
-    this->out.assign(14,0);
+    this->out.assign(2, 0);
 
     vector<int> _tmp;
     this->nbIn = this->in.size();
@@ -26,21 +28,19 @@ void PerceptronBrain::initRandomPoids() {
 
 void PerceptronBrain::think() {
 
-    int _total = 0;
+    const double motorMaxSpeed = 7.0;
+    const double motorScale = 64.0;
+    double total = 0;
     this->in[nbIn - 1] = 1;
 
     for (int i = 0; i < nbOut; i++) {
         for (int j = 0; j < nbIn; j++) {
             if (this->in[j]) {
-                _total += this->poids[i][j];
+                total += this->poids[i][j];
             }
         }
-        if (_total > 0) {
-            this->out[i] = 1;
-        } else {
-            this->out[i] = 0;
-        }
-        _total = 0;
+        this->out[i] = motorMaxSpeed / (1.0 + exp(-total / motorScale));
+        total = 0;
     }
 }
 

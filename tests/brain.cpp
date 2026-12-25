@@ -29,28 +29,38 @@ int main() {
     vector<int> poids = brain.exportVectorPoids();
     assert(brain.in.size() == 7);
     assert(brain.in[6] == true);
-    assert(poids.size() == 98);
+    assert(brain.out.size() == 2);
+    assert(poids.size() == 14);
 
     PerceptronBrain wide(8);
     assert(wide.in.size() == 9);
     assert(wide.in[8] == true);
-    assert(wide.exportVectorPoids().size() == 126);
+    assert(wide.exportVectorPoids().size() == 18);
 
-    for (int i = 0; i < 14; i++) {
+    for (int i = 0; i < 2; i++) {
         for (int j = 0; j < 7; j++) {
             brain.poids[i][j] = 0;
         }
         brain.poids[i][6] = 10;
     }
     brain.think();
-    for (int i = 0; i < 14; i++)
-        assert(brain.out[i] == 1);
+    for (int i = 0; i < 2; i++) {
+        assert(brain.out[i] > 3.5);
+        assert(brain.out[i] < 7.0);
+    }
 
-    for (int i = 0; i < 14; i++)
+    for (int i = 0; i < 2; i++)
         brain.poids[i][6] = -10;
     brain.think();
-    for (int i = 0; i < 14; i++)
-        assert(brain.out[i] == 0);
+    for (int i = 0; i < 2; i++) {
+        assert(brain.out[i] > 0.0);
+        assert(brain.out[i] < 3.5);
+    }
+
+    brain.in[0] = 1;
+    brain.poids[0][0] = 80;
+    brain.think();
+    assert(brain.out[0] > brain.out[1]);
 
     brain.importVectorPoids(poids);
     expectSame(poids, brain.exportVectorPoids());

@@ -13,7 +13,7 @@ Individus::Individus(int nbIn) : brain(nbIn) {
 
     this->frontalSensor.assign(nbIn,0);
 
-    this->motors.assign(this->brain.out.size(),0);
+    this->motors.assign(this->brain.out.size(), 0);
 
     this->x = 500 - rand()%1000;
     this->y = 500 - rand()%1000;
@@ -79,19 +79,9 @@ void Individus::deplacementMotors() {
 
     double step = 1.7;
 
-    int vitesseRightMotor = 0;
-    int vitesseLeftMotor = 0;
-    int tourneAmplitude;
-
-    for(int i = 0; i < this->motors.size(); i++) {
-        if (this->motors[i]) {
-            if (i < (this->motors.size() / 2)) {
-                vitesseRightMotor++;
-            } else {
-                vitesseLeftMotor++;
-            }
-        }
-    }
+    double vitesseRightMotor = this->motors[0];
+    double vitesseLeftMotor = this->motors[1];
+    double tourneAmplitude;
 
     if (vitesseLeftMotor > vitesseRightMotor) {
         tourneAmplitude = vitesseLeftMotor - vitesseRightMotor;

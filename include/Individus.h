@@ -19,7 +19,7 @@ class Individus
         PerceptronBrain brain;
 
         vector<bool> frontalSensor; // capteur a l'avant: 001000
-        vector<bool> motors;    // 7 premiers bits moteur droit, 7 derniers moteur gauche ; chaque bit allume ajoute 1
+        vector<double> motors;  // motors[0] moteur droit, motors[1] moteur gauche, vitesse continue
 
         double x;
         double y;
