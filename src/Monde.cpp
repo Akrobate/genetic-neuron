@@ -104,7 +104,11 @@ void Monde::saveIndividus(string filename) {
         // on ecrit chaque individus
         fichier << "[INDIVIDUS]" << endl;
         for (int i = 0; i < this->individus.size(); i++) {
-            fichier << this->individus[i].brain.exportStringBrain(8) << endl;
+            vector<int> poids = this->individus[i].brain.exportVectorPoids();
+            for (int j = 0; j < (int)poids.size(); j++) {
+                fichier << poids[j] << ' ';
+            }
+            fichier << endl;
         }
         fichier << "[/INDIVIDUS]" << endl;
         fichier << "FILEEND" << endl;
@@ -190,18 +194,21 @@ void Monde::loadIndividus(string filename) {
                 // Creation et chargement d'individus
                 if (usefull.compare("[INDIVIDUS]") == 0) {
 
-                    string localUsefull = "0";
-                    while  (localUsefull.compare("[/INDIVIDUS]") != 0 ) {
-                        if (localUsefull.compare("0") == 0) {
-                            fichier >> localUsefull;
-                        } else {
-                            Individus ind;
-                            ind.brain.importStringBrain(localUsefull, 8);
-                            this->individus.push_back(ind);
-                            this->nbIndividus = this->individus.size();
-                            fichier >> localUsefull;
+                    fichier >> usefull;
+                    while (usefull.compare("[/INDIVIDUS]") != 0) {
+                        Individus ind;
+                        vector<int> poids;
+                        int nPoids = (int)ind.brain.exportVectorPoids().size();
+                        poids.push_back(atoi(usefull.c_str()));
+                        for (int i = 1; i < nPoids; i++) {
+                            int weight = 0;
+                            fichier >> weight;
+                            poids.push_back(weight);
                         }
-
+                        ind.brain.importVectorPoids(poids);
+                        this->individus.push_back(ind);
+                        this->nbIndividus = this->individus.size();
+                        fichier >> usefull;
                     }
 
                 }

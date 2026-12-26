@@ -13,7 +13,7 @@ The world is 1000×1000. On startup, if no `data/test2-<n>.txt` file exists, the
 Every simulated minute (6000 steps, one real minute at x1) the generation is saved to `data/test2-<n>.txt`, then replaced:
 
 - the hungriest half is kept as-is;
-- the other half are children: parents are picked by roulette (`eaten + 1`), their brains (bit strings, 8 bits per weight, including the 2 bias weights) are crossed at 2 or 3 points, and one bit is flipped with a 1 in 10 chance.
+- the other half are children: parents are picked by roulette (`eaten + 1`), their brains (integer weights, including the 2 bias weights) are crossed at 2 or 3 points, and one weight is shifted by a small random amount with a 1 in 10 chance.
 
 The OpenGL window only displays this. Right arrow speeds the simulation up (x1, x2, x5, x10, x100), left arrow slows it down. Up arrow changes the camera, P pauses, Escape quits. G toggles a graph of each generation's total score over the simulation. `moove()` calls only the network.
 
@@ -43,5 +43,5 @@ Run (a graphical session is required; SDL opens a window):
 Unit tests (brain export and import, no window):
 
 ```bash
-g++ -o bin/brain-tests tests/brain.cpp src/PerceptronBrain.cpp src/BinaryConverter.cpp && ./bin/brain-tests
+g++ -o bin/brain-tests tests/brain.cpp src/PerceptronBrain.cpp && ./bin/brain-tests
 ```

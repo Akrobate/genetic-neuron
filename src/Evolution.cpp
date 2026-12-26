@@ -103,30 +103,28 @@ vector<Individus> Evolution::croisement2Individus(vector<Individus> parents) {
 
 vector<Individus> Evolution::croisement2points(vector<Individus> parents) {
 
-    string brain1 = parents[0].brain.exportStringBrain(8);
-    string brain2 = parents[1].brain.exportStringBrain(8);
+    vector<int> brain1 = parents[0].brain.exportVectorPoids();
+    vector<int> brain2 = parents[1].brain.exportVectorPoids();
 
-    string childbrain1;
-    string childbrain2;
+    vector<int> childbrain1;
+    vector<int> childbrain2;
 
     Individus child1;
     Individus child2;
 
     vector<Individus> result;
 
-    int brainSize = brain1.size();
-    int nPoids = brainSize / 8;
+    int nPoids = (int)brain1.size();
 
     int point1 = 0;
     int point2 = 0;
 
-    // 8 bits = un poids : la coupe tombe entre deux poids
     while ((point1 >= point2) || (point1 == 0)) {
-        point1 = (rand() % nPoids) * 8;
-        point2 = (rand() % nPoids) * 8;
+        point1 = rand() % nPoids;
+        point2 = rand() % nPoids;
     }
 
-    for (int i = 0; i < brainSize; i++) {
+    for (int i = 0; i < nPoids; i++) {
         if ((i < point1) || (i >= point2))  {
             childbrain1.push_back( brain1[i] );
             childbrain2.push_back( brain2[i] );
@@ -138,8 +136,8 @@ vector<Individus> Evolution::croisement2points(vector<Individus> parents) {
         }
     }
 
-    child1.brain.importStringBrain(childbrain1, 8);
-    child2.brain.importStringBrain(childbrain2, 8);
+    child1.brain.importVectorPoids(childbrain1);
+    child2.brain.importVectorPoids(childbrain2);
     checkPoidsIntacts(parents[0], parents[1], child1, child2);
 
     result.push_back(child1);
@@ -151,32 +149,30 @@ vector<Individus> Evolution::croisement2points(vector<Individus> parents) {
 
 vector<Individus> Evolution::croisement3points(vector<Individus> parents) {
 
-   string brain1 = parents[0].brain.exportStringBrain(8);
-    string brain2 = parents[1].brain.exportStringBrain(8);
+    vector<int> brain1 = parents[0].brain.exportVectorPoids();
+    vector<int> brain2 = parents[1].brain.exportVectorPoids();
 
-    string childbrain1;
-    string childbrain2;
+    vector<int> childbrain1;
+    vector<int> childbrain2;
 
     Individus child1;
     Individus child2;
 
     vector<Individus> result;
 
-    int brainSize = brain1.size();
-    int nPoids = brainSize / 8;
+    int nPoids = (int)brain1.size();
 
     int point1=0;
     int point2=0;
     int point3=0;
 
-    // 8 bits = un poids : la coupe tombe entre deux poids
     while ((point1 >= point2) || (point2 >= point3) || (point1 == 0)) {
-        point1 = (rand() % nPoids) * 8;
-        point2 = (rand() % nPoids) * 8;
-        point3 = (rand() % nPoids) * 8;
+        point1 = rand() % nPoids;
+        point2 = rand() % nPoids;
+        point3 = rand() % nPoids;
     }
 
-    for (int i = 0; i < brainSize; i++) {
+    for (int i = 0; i < nPoids; i++) {
         if ((i < point1) || ((i >= point2) && (i < point3) ))  {
             childbrain1.push_back( brain1[i] );
             childbrain2.push_back( brain2[i] );
@@ -188,8 +184,8 @@ vector<Individus> Evolution::croisement3points(vector<Individus> parents) {
         }
     }
 
-    child1.brain.importStringBrain(childbrain1, 8);
-    child2.brain.importStringBrain(childbrain2, 8);
+    child1.brain.importVectorPoids(childbrain1);
+    child2.brain.importVectorPoids(childbrain2);
     checkPoidsIntacts(parents[0], parents[1], child1, child2);
 
     result.push_back(child1);
@@ -202,18 +198,24 @@ vector<Individus> Evolution::croisement3points(vector<Individus> parents) {
 
 Individus Evolution::mutation(Individus indiv) {
 
-    string brain = indiv.brain.exportStringBrain(8);
-    int brainSize = brain.size();
+    vector<int> brain = indiv.brain.exportVectorPoids();
     Individus result;
 
-    int genamuter = rand()%brainSize;
-
-    if (brain[genamuter] == '1') {
-        brain[genamuter] = '0';
-    } else {
-        brain[genamuter] = '1';
+    int genamuter = rand() % brain.size();
+    int delta = (rand() % 33) - 16;
+    if (delta == 0) {
+        delta = 1;
     }
-    result.brain.importStringBrain(brain, 8);
+
+    brain[genamuter] += delta;
+    if (brain[genamuter] < -128) {
+        brain[genamuter] = -128;
+    }
+    if (brain[genamuter] > 127) {
+        brain[genamuter] = 127;
+    }
+
+    result.brain.importVectorPoids(brain);
     return result;
 }
 
