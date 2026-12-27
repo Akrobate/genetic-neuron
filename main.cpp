@@ -32,6 +32,7 @@ const int generationSeconds = 60;
 const int frameMs = 10;
 const int execSpeeds[] = {1, 2, 5, 10, 100, 1000};
 const int execSpeedCount = 6;
+const ActivationFunction activationFunction = ACTIVATION_SIGMOID;
 
 bool play = true;
 int camMode = 0;
@@ -77,6 +78,8 @@ int main(int argc, char *argv[]) {
     Uint32 start_time;
     int stepsPerGeneration = generationSeconds * 1000 / frameMs;
     int generationSteps = 0;
+
+    PerceptronBrain::setActivation(activationFunction);
 
     if (!myMonde.loadLastGeneration(generationName)) {
         myMonde.createIndividus(nbIndividus);

@@ -2,6 +2,12 @@
 
 #include <cmath>
 
+static ActivationFunction currentActivation = ACTIVATION_SIGMOID;
+
+void PerceptronBrain::setActivation(ActivationFunction activation) {
+    currentActivation = activation;
+}
+
 PerceptronBrain::PerceptronBrain(int nbIn) {
     // Last input is the bias: always 1, its weight is learned like the others.
     this->in.assign(nbIn + 1, 0);
@@ -39,7 +45,11 @@ void PerceptronBrain::think() {
                 total += this->poids[i][j];
             }
         }
-        this->out[i] = motorMaxSpeed / (1.0 + exp(-total / motorScale));
+        if (currentActivation == ACTIVATION_TANH) {
+            this->out[i] = motorMaxSpeed * tanh(total / motorScale);
+        } else {
+            this->out[i] = motorMaxSpeed / (1.0 + exp(-total / motorScale));
+        }
         total = 0;
     }
 }

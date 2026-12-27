@@ -59,5 +59,24 @@ int main() {
     brain.importVectorPoids(tooShort);
     expectSame(poids, brain.exportVectorPoids());
 
+    PerceptronBrain::setActivation(ACTIVATION_TANH);
+    for (int i = 0; i < 2; i++) {
+        for (int j = 0; j < 7; j++) {
+            brain.poids[i][j] = 0;
+        }
+    }
+    for (int j = 0; j < 6; j++) {
+        brain.in[j] = 0;
+    }
+    brain.poids[0][6] = 10;
+    brain.poids[1][6] = -10;
+    brain.think();
+    assert(brain.out[0] > 0.0);
+    assert(brain.out[0] < 7.0);
+    assert(brain.out[1] < 0.0);
+    assert(brain.out[1] > -7.0);
+
+    PerceptronBrain::setActivation(ACTIVATION_SIGMOID);
+
     return 0;
 }

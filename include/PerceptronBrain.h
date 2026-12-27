@@ -5,6 +5,11 @@
 
 using namespace std;
 
+enum ActivationFunction {
+    ACTIVATION_SIGMOID,
+    ACTIVATION_TANH
+};
+
 class PerceptronBrain
 {
     public:
@@ -16,6 +21,7 @@ class PerceptronBrain
         PerceptronBrain(int nbIn = 6);
         void initRandomPoids();
         void think();
+        static void setActivation(ActivationFunction activation);
 
         vector<int> exportVectorPoids();
         void importVectorPoids(vector<int> import);
