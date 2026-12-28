@@ -32,7 +32,8 @@ const int generationSeconds = 60;
 const int frameMs = 10;
 const int execSpeeds[] = {1, 2, 5, 10, 100, 1000};
 const int execSpeedCount = 6;
-const ActivationFunction activationFunction = ACTIVATION_SIGMOID;
+
+const ActivationFunction activationFunction = ACTIVATION_TANH;
 
 bool play = true;
 int camMode = 0;
