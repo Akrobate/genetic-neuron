@@ -76,6 +76,33 @@ int main() {
     assert(brain.out[1] < 0.0);
     assert(brain.out[1] > -7.0);
 
+    PerceptronBrain::setActivation(ACTIVATION_HARD_TANH);
+    brain.poids[0][6] = 10;
+    brain.poids[1][6] = -10;
+    brain.think();
+    assert(brain.out[0] > 0.0);
+    assert(brain.out[0] < 7.0);
+    assert(brain.out[1] < 0.0);
+    assert(brain.out[1] > -7.0);
+
+    brain.poids[0][6] = 127;
+    brain.poids[1][6] = -127;
+    brain.think();
+    assert(brain.out[0] == 7.0);
+    assert(brain.out[1] == -7.0);
+
+    PerceptronBrain::setActivation(ACTIVATION_RELU);
+    brain.poids[0][6] = 10;
+    brain.poids[1][6] = -10;
+    brain.think();
+    assert(brain.out[0] > 0.0);
+    assert(brain.out[0] < 7.0);
+    assert(brain.out[1] == 0.0);
+
+    brain.poids[0][6] = 127;
+    brain.think();
+    assert(brain.out[0] == 7.0);
+
     PerceptronBrain::setActivation(ACTIVATION_SIGMOID);
 
     return 0;

@@ -33,6 +33,7 @@ const int frameMs = 10;
 const int execSpeeds[] = {1, 2, 5, 10, 100, 1000};
 const int execSpeedCount = 6;
 
+// ACTIVATION_SIGMOID, ACTIVATION_TANH, ACTIVATION_HARD_TANH, ACTIVATION_RELU
 const ActivationFunction activationFunction = ACTIVATION_TANH;
 
 bool play = true;

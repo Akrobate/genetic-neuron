@@ -47,6 +47,20 @@ void PerceptronBrain::think() {
         }
         if (currentActivation == ACTIVATION_TANH) {
             this->out[i] = motorMaxSpeed * tanh(total / motorScale);
+        } else if (currentActivation == ACTIVATION_HARD_TANH) {
+            double speed = motorMaxSpeed * (total / motorScale);
+            if (speed > motorMaxSpeed)
+                speed = motorMaxSpeed;
+            else if (speed < -motorMaxSpeed)
+                speed = -motorMaxSpeed;
+            this->out[i] = speed;
+        } else if (currentActivation == ACTIVATION_RELU) {
+            double speed = motorMaxSpeed * (total / motorScale);
+            if (speed < 0.0)
+                speed = 0.0;
+            else if (speed > motorMaxSpeed)
+                speed = motorMaxSpeed;
+            this->out[i] = speed;
         } else {
             this->out[i] = motorMaxSpeed / (1.0 + exp(-total / motorScale));
         }

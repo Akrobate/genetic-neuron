@@ -7,7 +7,9 @@ using namespace std;
 
 enum ActivationFunction {
     ACTIVATION_SIGMOID,
-    ACTIVATION_TANH
+    ACTIVATION_TANH,
+    ACTIVATION_HARD_TANH,
+    ACTIVATION_RELU
 };
 
 class PerceptronBrain
