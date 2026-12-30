@@ -22,6 +22,14 @@ using namespace std;
 
 void Dessiner();
 void initGL();
+void applyWindowSize(int width, int height);
+
+const int initialWindowW = 800;
+const int initialWindowH = 600;
+const int minWindowW = 320;
+const int minWindowH = 240;
+int windowW = initialWindowW;
+int windowH = initialWindowH;
 
 Monde myMonde;
 
@@ -128,6 +136,9 @@ int main(int argc, char *argv[]) {
                 case SDL_QUIT:
                     exit(0);
                 break;
+                case SDL_VIDEORESIZE:
+                    applyWindowSize(event.resize.w, event.resize.h);
+                break;
                 }
             }
 
@@ -222,21 +233,35 @@ void Dessiner() {
 }
 
 
+void applyWindowSize(int width, int height) {
+    if (width < minWindowW)
+        width = minWindowW;
+    if (height < minWindowH)
+        height = minWindowH;
+
+    windowW = width;
+    windowH = height;
+    SDL_SetVideoMode(windowW, windowH, 32, SDL_OPENGL | SDL_RESIZABLE);
+
+    glViewport(0, 0, windowW, windowH);
+    glMatrixMode(GL_PROJECTION);
+    glLoadIdentity();
+    gluPerspective(70, (double)windowW / (double)windowH, 1, 1000);
+    glEnable(GL_DEPTH_TEST);
+    glHint(GL_PERSPECTIVE_CORRECTION_HINT, GL_NICEST);
+    glFrontFace(GL_CW);
+    glShadeModel(GL_SMOOTH);
+    setHudWindowSize(windowW, windowH);
+}
+
+
 void initGL() {
 
     SDL_Init(SDL_INIT_VIDEO);
     atexit(SDL_Quit);
     SDL_WM_SetCaption("Genetic neuron", NULL);
-    SDL_SetVideoMode(800, 600, 32, SDL_OPENGL);
+    applyWindowSize(initialWindowW, initialWindowH);
 
-    glMatrixMode( GL_PROJECTION );
-    glLoadIdentity();
-    gluPerspective(70,(double)800/600,1,1000);
-
-	glEnable(GL_DEPTH_TEST);
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-	glHint(GL_PERSPECTIVE_CORRECTION_HINT,GL_NICEST);
-	glFrontFace(GL_CW);
-	glShadeModel(GL_SMOOTH);
     initHud();
 }

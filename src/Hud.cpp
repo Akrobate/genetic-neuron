@@ -10,6 +10,8 @@
 using namespace std;
 
 static TTF_Font* hudFont = NULL;
+static int hudWindowW = 800;
+static int hudWindowH = 600;
 
 static int drawHudLine(const char* text, int x, int y) {
     SDL_Color white = {255, 255, 255, 0};
@@ -55,6 +57,11 @@ static int drawHudLine(const char* text, int x, int y) {
     return h;
 }
 
+void setHudWindowSize(int width, int height) {
+    hudWindowW = width > 0 ? width : 1;
+    hudWindowH = height > 0 ? height : 1;
+}
+
 void initHud() {
     if (TTF_Init() < 0) {
         printf("TTF_Init: %s\n", TTF_GetError());
@@ -78,7 +85,7 @@ void drawHud(int generation, const string& name, int speed) {
     glMatrixMode(GL_PROJECTION);
     glPushMatrix();
     glLoadIdentity();
-    glOrtho(0, 800, 600, 0, -1, 1);
+    glOrtho(0, hudWindowW, hudWindowH, 0, -1, 1);
     glMatrixMode(GL_MODELVIEW);
     glPushMatrix();
     glLoadIdentity();
@@ -109,7 +116,7 @@ void drawScoreGraph(const vector<int>& scores) {
     glMatrixMode(GL_PROJECTION);
     glPushMatrix();
     glLoadIdentity();
-    glOrtho(0, 800, 600, 0, -1, 1);
+    glOrtho(0, hudWindowW, hudWindowH, 0, -1, 1);
     glMatrixMode(GL_MODELVIEW);
     glPushMatrix();
     glLoadIdentity();
@@ -119,15 +126,36 @@ void drawScoreGraph(const vector<int>& scores) {
     glEnable(GL_BLEND);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
+    int margin = 24;
+    int panelLeft = margin;
+    int panelRight = hudWindowW - margin;
+    int panelTop = margin;
+    int panelBottom = hudWindowH - margin;
+    if (panelRight <= panelLeft + 40) {
+        panelLeft = 4;
+        panelRight = hudWindowW - 4;
+    }
+    if (panelBottom <= panelTop + 40) {
+        panelTop = 4;
+        panelBottom = hudWindowH - 4;
+    }
+
     glColor4f(0.05f, 0.05f, 0.08f, 0.92f);
     glBegin(GL_QUADS);
-    glVertex2i(24, 24);
-    glVertex2i(776, 24);
-    glVertex2i(776, 576);
-    glVertex2i(24, 576);
+    glVertex2i(panelLeft, panelTop);
+    glVertex2i(panelRight, panelTop);
+    glVertex2i(panelRight, panelBottom);
+    glVertex2i(panelLeft, panelBottom);
     glEnd();
 
-    int left = 64, right = 752, top = 64, bottom = 500;
+    int left = panelLeft + 40;
+    int right = panelRight - 24;
+    int top = panelTop + 40;
+    int bottom = panelBottom - 76;
+    if (right <= left)
+        right = left + 1;
+    if (bottom <= top)
+        bottom = top + 1;
     glColor3f(0.45f, 0.45f, 0.5f);
     glBegin(GL_LINE_LOOP);
     glVertex2i(left, top);
@@ -158,13 +186,13 @@ void drawScoreGraph(const vector<int>& scores) {
     if (hudFont) {
         glEnable(GL_TEXTURE_2D);
         glColor3f(1, 1, 1);
-        drawHudLine("Scores des generations", 32, 28);
+        drawHudLine("Scores des generations", panelLeft + 8, panelTop + 4);
         char info[96];
         if (scores.empty())
             snprintf(info, sizeof info, "Aucun score");
         else
             snprintf(info, sizeof info, "Dernier: %d   Max: %d   n=%zu", scores.back(), maxScore, scores.size());
-        drawHudLine(info, 32, 516);
+        drawHudLine(info, panelLeft + 8, panelBottom - 60);
         glDisable(GL_TEXTURE_2D);
     }
 
