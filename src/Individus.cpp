@@ -144,7 +144,10 @@ void Individus::draw() {
 
     glRotated(90, 0,0,1);
     glTranslated(-0.75,-1,1);
-    glScaled(0.25,0.25,0.25);
+    double sensorScaleX = 0.25;
+    if (!this->frontalSensor.empty())
+        sensorScaleX = 0.25 * 6.0 / (double)this->frontalSensor.size();
+    glScaled(sensorScaleX, 0.25, 0.25);
     this->drawFrontalSensor();
     glPopMatrix();
 }
@@ -203,22 +206,19 @@ void Individus::updateFrontalSensor(vector<Item> items) {
     }
 
     angleR += 90;
-    int step = 0;
-
     int sSize = this->frontalSensor.size();
-    step = (int) ((180) / sSize );
 
-    if (visible) {
-        for (int i =0; i<sSize; i++) {
-            if ((angleR > (step*i)) && (angleR <= (step * (i+1) ) ) ) {
-                this->frontalSensor[i] = 1;
-            } else {
-                this->frontalSensor[i] = 0;
-            }
-        }
+    if (visible && sSize > 0) {
+        double binWidth = 180.0 / sSize;
+        int bin = (int)(angleR / binWidth);
+        if (bin < 0)
+            bin = 0;
+        if (bin >= sSize)
+            bin = sSize - 1;
+        for (int i = 0; i < sSize; i++)
+            this->frontalSensor[i] = (i == bin);
     } else {
-        for (int i =0; i<sSize; i++) {
+        for (int i = 0; i < sSize; i++)
             this->frontalSensor[i] = 0;
-        }
     }
 }

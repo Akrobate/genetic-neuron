@@ -27,6 +27,11 @@ int main() {
     assert(wide.in[8] == true);
     assert(wide.exportVectorPoids().size() == 18);
 
+    PerceptronBrain finer(12);
+    assert(finer.in.size() == 13);
+    assert(finer.in[12] == true);
+    assert(finer.exportVectorPoids().size() == 26);
+
     for (int i = 0; i < 2; i++) {
         for (int j = 0; j < 7; j++) {
             brain.poids[i][j] = 0;

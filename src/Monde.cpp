@@ -6,7 +6,14 @@ Monde::Monde() {
     this->sizeY = 1000;
     this->stepXY = 20;
     this->generation = 0;
+    this->nbSensorInputs = 6;
     this->filepath = "data/";
+}
+
+void Monde::setSensorInputs(int nbSensorInputs) {
+    if (nbSensorInputs < 1)
+        nbSensorInputs = 1;
+    this->nbSensorInputs = nbSensorInputs;
 }
 
 void Monde::clearEat() {
@@ -54,7 +61,7 @@ double Monde::calculDistance(Individus * individus, Item * item) {
 void Monde::createIndividus(int nbr) {
     this->nbIndividus = nbr;
     for (int i=0; i<nbr; i++) {
-        Individus ind;
+        Individus ind(this->nbSensorInputs);
         this->individus.push_back(ind);
     }
 }
@@ -82,6 +89,7 @@ void Monde::saveIndividus(string filename) {
 
         // On ecrit le nombre d'individus
         fichier << "INDIVIDUS: " << this->individus.size() << endl;
+        fichier << "SENSOR_INPUTS: " << this->nbSensorInputs << endl;
 
         // On ecrit le nombre d'items dans le monde
         fichier << "ITEMS: " << this->items.size() << endl;
@@ -148,12 +156,33 @@ bool Monde::loadLastGeneration(string generationName) {
 
     cout << "Fichier sera charge:" << filetoload << endl;
 
-    if (!filetoload.empty()) {
-        this->loadIndividus(filetoload);
-        return true;
-    } else {
+    if (filetoload.empty())
         return false;
+
+    ifstream fichier((this->filepath + filetoload).c_str(), ios::in);
+    if (!fichier)
+        return false;
+
+    int expectedWeights = (this->nbSensorInputs + 1) * 2;
+    int fileSensorInputs = -1;
+    string token;
+    while (fichier >> token) {
+        if (token == "SENSOR_INPUTS:") {
+            fichier >> fileSensorInputs;
+        }
+        if (token == "[INDIVIDUS]") {
+            int weightCount = 0;
+            while (fichier >> token && token != "[/INDIVIDUS]")
+                weightCount++;
+            if (fileSensorInputs >= 0 && fileSensorInputs != this->nbSensorInputs)
+                return false;
+            if (weightCount < expectedWeights || weightCount % expectedWeights != 0)
+                return false;
+            this->loadIndividus(filetoload);
+            return true;
+        }
     }
+    return false;
 }
 
 
@@ -196,7 +225,7 @@ void Monde::loadIndividus(string filename) {
 
                     fichier >> usefull;
                     while (usefull.compare("[/INDIVIDUS]") != 0) {
-                        Individus ind;
+                        Individus ind(this->nbSensorInputs);
                         vector<int> poids;
                         int nPoids = (int)ind.brain.exportVectorPoids().size();
                         poids.push_back(atoi(usefull.c_str()));

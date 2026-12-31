@@ -30,6 +30,7 @@ class Monde
         void respawnItems();
         void createIndividus(int nbr);
         void createItems(int nbr);
+        void setSensorInputs(int nbSensorInputs);
 
         double calculDistance(Individus * individus, Item * item);
         vector<Individus> individus;
@@ -42,6 +43,7 @@ class Monde
 
         int nbIndividus;
         int nbItems;
+        int nbSensorInputs;
         int generation;
     protected:
     private:

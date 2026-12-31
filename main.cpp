@@ -33,9 +33,10 @@ int windowH = initialWindowH;
 
 Monde myMonde;
 
-const string generationName = "test2";
+const string generationName = "test3";
 const int nbIndividus = 100;
 const int nbItems = 20;
+const int nbSensorInputs = 12;
 const int generationSeconds = 60;
 const int frameMs = 10;
 const int execSpeeds[] = {1, 2, 5, 10, 100, 1000};
@@ -90,6 +91,7 @@ int main(int argc, char *argv[]) {
     int generationSteps = 0;
 
     PerceptronBrain::setActivation(activationFunction);
+    myMonde.setSensorInputs(nbSensorInputs);
 
     if (!myMonde.loadLastGeneration(generationName)) {
         myMonde.createIndividus(nbIndividus);
