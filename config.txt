@@ -1,0 +1,17 @@
+# Genetic neuron configuration
+
+generationName=test3
+nbIndividus=100
+nbItems=20
+nbSensorInputs=12
+generationSeconds=60
+frameMs=10
+execSpeeds=1,2,5,10,100,1000
+
+# SIGMOID, TANH, HARD_TANH, RELU
+activationFunction=TANH
+
+initialWindowW=800
+initialWindowH=600
+minWindowW=320
+minWindowH=240

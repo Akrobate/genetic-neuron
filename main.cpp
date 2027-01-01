@@ -15,6 +15,7 @@
 #include "include/Evolution.h"
 #include "include/Individus.h"
 #include "include/Item.h"
+#include "include/Config.h"
 
 #include "include/Hud.h"
 
@@ -24,31 +25,16 @@ void Dessiner();
 void initGL();
 void applyWindowSize(int width, int height);
 
-const int initialWindowW = 800;
-const int initialWindowH = 600;
-const int minWindowW = 320;
-const int minWindowH = 240;
-int windowW = initialWindowW;
-int windowH = initialWindowH;
+Config config;
+int windowW = 800;
+int windowH = 600;
 
 Monde myMonde;
-
-const string generationName = "test3";
-const int nbIndividus = 100;
-const int nbItems = 20;
-const int nbSensorInputs = 12;
-const int generationSeconds = 60;
-const int frameMs = 10;
-const int execSpeeds[] = {1, 2, 5, 10, 100, 1000};
-const int execSpeedCount = 6;
-
-// ACTIVATION_SIGMOID, ACTIVATION_TANH, ACTIVATION_HARD_TANH, ACTIVATION_RELU
-const ActivationFunction activationFunction = ACTIVATION_TANH;
 
 bool play = true;
 int camMode = 0;
 int speedIndex = 0;
-int execSpeed = execSpeeds[0];
+int execSpeed = 1;
 bool showScores = false;
 vector<int> generationScores;
 
@@ -56,7 +42,7 @@ vector<int> generationScores;
 static void loadScores(vector<int>& scores) {
     for (int n = 1; ; n++) {
         ostringstream path;
-        path << "data/" << generationName << "-" << n << ".txt";
+        path << "data/" << config.generationName << "-" << n << ".txt";
         ifstream in(path.str().c_str());
         if (!in)
             break;
@@ -74,28 +60,32 @@ static void loadScores(vector<int>& scores) {
 
 
 static void setExecSpeed(int next) {
-    if (next < 0 || next >= execSpeedCount) return;
+    if (next < 0 || next >= (int)config.execSpeeds.size()) return;
     speedIndex = next;
-    execSpeed = execSpeeds[speedIndex];
+    execSpeed = config.execSpeeds[speedIndex];
 }
 
 
 int main(int argc, char *argv[]) {
 
     SDL_Event event;
+    loadConfig("config.txt", config);
+    windowW = config.initialWindowW;
+    windowH = config.initialWindowH;
+    execSpeed = config.execSpeeds[0];
     initGL();
     Uint32 last_time = SDL_GetTicks();
     Uint32 current_time,ellapsed_time;
     Uint32 start_time;
-    int stepsPerGeneration = generationSeconds * 1000 / frameMs;
+    int stepsPerGeneration = config.generationSeconds * 1000 / config.frameMs;
     int generationSteps = 0;
 
-    PerceptronBrain::setActivation(activationFunction);
-    myMonde.setSensorInputs(nbSensorInputs);
+    PerceptronBrain::setActivation(config.activationFunction);
+    myMonde.setSensorInputs(config.nbSensorInputs);
 
-    if (!myMonde.loadLastGeneration(generationName)) {
-        myMonde.createIndividus(nbIndividus);
-        myMonde.createItems(nbItems);
+    if (!myMonde.loadLastGeneration(config.generationName)) {
+        myMonde.createIndividus(config.nbIndividus);
+        myMonde.createItems(config.nbItems);
     }
 
     printf("GENERATion:%d", myMonde.generation);
@@ -165,7 +155,7 @@ int main(int argc, char *argv[]) {
                 generationScores.push_back(scoreTotal);
                 ostringstream oss;
                 oss << myMonde.generation;
-                myMonde.saveIndividus(generationName + "-" + oss.str() + ".txt");
+                myMonde.saveIndividus(config.generationName + "-" + oss.str() + ".txt");
 
                 Evolution myEvolution;
                 myEvolution.setIndividus(myMonde.individus);
@@ -180,9 +170,9 @@ int main(int argc, char *argv[]) {
         }
         Dessiner();
         ellapsed_time = SDL_GetTicks() - start_time;
-        if (ellapsed_time < frameMs)
+        if (ellapsed_time < config.frameMs)
         {
-            SDL_Delay(frameMs - ellapsed_time);
+            SDL_Delay(config.frameMs - ellapsed_time);
 
         }
     }
@@ -226,7 +216,7 @@ void Dessiner() {
     }
 
     myMonde.draw();
-    drawHud(myMonde.generation, generationName, execSpeed);
+    drawHud(myMonde.generation, config.generationName, execSpeed);
     if (showScores)
         drawScoreGraph(generationScores);
 
@@ -236,10 +226,10 @@ void Dessiner() {
 
 
 void applyWindowSize(int width, int height) {
-    if (width < minWindowW)
-        width = minWindowW;
-    if (height < minWindowH)
-        height = minWindowH;
+    if (width < config.minWindowW)
+        width = config.minWindowW;
+    if (height < config.minWindowH)
+        height = config.minWindowH;
 
     windowW = width;
     windowH = height;
@@ -262,7 +252,7 @@ void initGL() {
     SDL_Init(SDL_INIT_VIDEO);
     atexit(SDL_Quit);
     SDL_WM_SetCaption("Genetic neuron", NULL);
-    applyWindowSize(initialWindowW, initialWindowH);
+    applyWindowSize(config.initialWindowW, config.initialWindowH);
 
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     initHud();
